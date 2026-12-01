@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-01</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-01 星期二</h1>
+  <div class="meta">從 135 則新聞中精選 12 則 · 更新於 18:50</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 338">
+  <span class="fallback">TechCrunch</span>
+  <img src="https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2288910327.jpeg?resize=1200,800" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/" target="_blank" rel="noopener"><h2>Google 與 Molecule.one 以 AI 找到具商業價值的新化學反應</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google 與 Molecule.one 運用 AI 發現一項具商業價值的化學反應，展示 AI 可協助探索傳統方法較難找到的反應。這項成果也凸顯 AI 與自動化實驗室結合後，在藥物開發及材料科學上的潛力。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>AI 與自主實驗室合作，從提出具商業潛力的化學反應構想、規劃實驗到執行與分析，將部分研究流程自動化；相較先前由研究者先提出目標，這次也讓 AI 探索新構想。</dd>
+      <dt>能做什麼</dt><dd>可用於藥物探索或新材料研究，讓 AI 協助篩選反應條件、安排實驗並分析結果，以減少研究人員的部分工作。</dd>
+      <dt>能否試用</dt><dd>原文提到團隊已發布實驗預印本；模型、實驗室平台或 API 是否對外開放，原文未提及。</dd>
+      <dt>限制</dt><dd>仍需人類調整實驗計畫與判讀結果；研究中 AI 曾誤讀文獻，也沒發現原料不相容，且成果來自特定化學反應實驗。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">TechCrunch · New AI-driven chemistry discovery points the way to ‘alien science’</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 349">
+  <span class="fallback">MIT Technology Review</span>
+  <img src="https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2279230718.jpg?resize=1200,600" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Claude 協助探索後量子密碼難題，現行加密尚未被攻破</h3>
+    </a>
+    <div class="source">MIT Technology Review</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 發表與晶格密碼學相關的新研究，觸及未來量子電腦安全所依賴的數學問題。研究並未攻破目前廣泛使用的加密標準，也沒有顯示可實際破解現有後量子密碼系統的攻擊。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Anthropic 找到一種能比既有方法更快求解部分後量子格密碼數學問題的演算法，但目前只適用於非常大的金鑰尺寸；這是對現有後量子密碼安全信心的有限新訊號，不是攻破現行加密。</dd>
+      <dt>能做什麼</dt><dd>可供密碼學研究者評估格密碼的長期安全性，並持續推進後量子密碼遷移；原文指出現行標準仍建議採用。</dd>
+      <dt>能否試用</dt><dd>Anthropic 已公布研究結果，但演算法、程式碼或可試用服務是否釋出，原文未提及。</dd>
+      <dt>限制</dt><dd>攻擊需要大規模量子運算，所需資源遠超過既有攻擊且目前不具實際可行性；原文表示尚未危及現行 NIST 標準。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.qbitai.com/2026/12/514133.html" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+
+      <h3>百度開源 0.5B 視覺模型，支援多類圖像重繪與編輯</h3>
+    </a>
+    <div class="source">量子位</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">百度推出一款僅 0.5B 參數的開源視覺模型，主打圖像重繪與編輯，涵蓋梗圖、論文圖表及 CAD 工程圖等內容。來源未提供可核對的基準測試數字，報導中的能力比較不宜視為獨立評測結果。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Unlimited SVG 能把輸入圖片重繪成可編輯的 SVG，並以分組、圖層與遮擋關係表達圖像；文章稱模型約有 0.5B 啟用參數，能處理從梗圖到論文架構圖、CAD 圖等不同類型。</dd>
+      <dt>能做什麼</dt><dd>可用於將舊 Logo、低清圖片或論文插圖轉成可編輯素材，或協助設計師與工程師重繪、修改圖面元素。</dd>
+      <dt>能否試用</dt><dd>已提供 Hugging Face 模型頁與 GitHub 專案連結；內文稱已開源且可在本機執行，授權條款原文未提及。 <a href="https://huggingface.co/baidu/Unlimited-SVG" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>文章展示的結果以特定圖像範例為主，未提供量化基準或正式環境可靠性資料；長期支援的輸出範圍與硬體需求原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://mistral.ai/news/mistral-multimodal-embed" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 118">
+  <span class="fallback">Mistral AI</span>
+  <img src="https://mistral.ai/cms-media/api/media/file/Social%20-%20Clipstral.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Mistral 推出 1.2B 多模態嵌入模型，涵蓋影像、影片與多語文字</h3>
+    </a>
+    <div class="source">Mistral AI</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Mistral 發布開放權重的 1.2B 多模態嵌入模型 Clipstral，可將影像、影片及多語文字映射至共同表示空間。模型定位在快速、彈性部署，適用於跨模態檢索等工作。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Clipstral 以 1.2B 參數將影像、影片與多語文字映射到同一嵌入空間，並支援原生解析度影像、長文本與多語檢索；可用同一模型處理跨媒體搜尋與分類。</dd>
+      <dt>能做什麼</dt><dd>適合建置含圖片、影片與多語描述的媒體搜尋、分類或去重功能，例如在大型素材庫中用文字或範例影像找相似內容。</dd>
+      <dt>能否試用</dt><dd>權重與推論程式碼已在 Hugging Face 釋出，採 Apache 2.0 授權。 <a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>效能主張來自 Mistral 對 14 個開放權重模型、37 項基準的自家統一評測；原文未提及正式服務的硬體與推論成本。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/11/WP-BLOG-BANNER-111oo-1-2-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>DoorDash 將搜尋接到 MCP 閘道，LLM 搜尋成本降 98%</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">DoorDash 把網路搜尋從模型 API 移到共用的 MCP 閘道，讓不同模型與產品共用搜尋接地服務。其生產環境測試稱準確度與原生搜尋相當，每千次查詢成本從 7.90 美元降至 0.110 美元。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>DoorDash 把搜尋從模型供應商 API 拆出，改由支援 MCP 的共用閘道管理多家搜尋服務、快取與回退流程；在其零售查詢意圖測試中，搜尋成本大幅降低且準確率接近原生搜尋。</dd>
+      <dt>能做什麼</dt><dd>適合有多個 Agent 或模型工作流程的系統，集中管理網頁搜尋、快取、供應商切換、成本與延遲觀測，並將檢索結果以結構化工具回應提供給模型。</dd>
+      <dt>能否試用</dt><dd>已用於 DoorDash 內部 GenAI 平台，但明確未開源；相關連結提供研究論文，原文未提及可供外部試用的 API。 <a href="https://arxiv.org/abs/2603.01486" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>成本數字只計搜尋服務費、不含模型推論；效能數據來自 DoorDash 的特定生產工作負載與公開 QA 基準，且屬自陳結果。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 63">
+  <span class="fallback">Hugging Face</span>
+  <img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/w26nJ_bJx4XwNsIpoSSLJ.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>IBM 推出 Granite Docling V2，主打端到端文件轉換</h3>
+    </a>
+    <div class="source">Hugging Face</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Granite Docling V2 是一款精簡型視覺語言模型，目標是將文件影像直接轉換成可用的結構化內容。這類端到端文件處理能力可減少 OCR、版面解析等多階段流程的整合負擔；候選資料未列出參數量或評測數字。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>TesseraKV 用「鍵值是否可能一起被檢索」作為共同依據，同時決定 KV 快取頁面的分組與評分；相較以不同啟發式分別處理，可依查詢分布選出更相關的快取頁面。</dd>
+      <dt>能做什麼</dt><dd>可用於長上下文或 Agent 推論，在固定 KV 快取預算下挑選要載入的頁面，降低生成時的記憶體頻寬負擔。</dd>
+      <dt>能否試用</dt><dd>目前提供 arXiv 論文；程式碼、模型權重或可試用服務是否釋出，原文未提及。</dd>
+      <dt>限制</dt><dd>摘要列出的評估涵蓋 NoPE 模型、特定長上下文與 Agent 任務，並另報告 RoPE 實驗及 CPU 卸載整合；能否泛化到其他模型與工作負載，原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://arxiv.org/abs/2611.38220" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 317">
+  <span class="fallback">arXiv cs.AI</span>
+  
+</div>
+
+      <h3>TesseraKV 以共同檢索挑選 KV 快取頁面，降低長上下文推論負擔</h3>
+    </a>
+    <div class="source">arXiv cs.AI</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">TesseraKV 提出以共同檢索（co-retrieval）為基礎的 KV 快取分頁方法，只載入生成時需要的快取頁面。研究聚焦長上下文與 Agent 工作負載中逐漸成為瓶頸的記憶體頻寬，但候選摘要未提供量化效能結果。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>StateForge 以可驗證的環境狀態變化，統一長程 Agent 訓練資料合成、監督式微調資料篩選與強化學習獎勵；不必要求執行軌跡逐步符合參考呼叫，只需檢查目標狀態是否達成。</dd>
+      <dt>能做什麼</dt><dd>可用於合成具可執行工具與明確目標的 Agent 訓練任務，並以狀態差異驗證任務完成、篩選訓練軌跡及設計獎勵。</dd>
+      <dt>能否試用</dt><dd>目前提供 arXiv 論文；環境、資料集、程式碼或模型是否釋出，原文未提及。</dd>
+      <dt>限制</dt><dd>論文報告 544 個環境、1,697 項任務及 4B 參數模型在指定工具使用基準的成績；其他模型規模、任務類型與正式部署表現原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://arxiv.org/abs/2611.38108" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 317">
+  <span class="fallback">arXiv cs.AI</span>
+  
+</div>
+
+      <h3>StateForge 用狀態變化監督合成可驗證的長程 Agent 訓練資料</h3>
+    </a>
+    <div class="source">arXiv cs.AI</div>
+    
+
+<p class="summary">StateForge 提出為工具型 Agent 合成長程任務資料的方法，以環境狀態是否達成目標來驗證任務，而不是只比對工具呼叫是否符合參考軌跡。這能處理「工具呼叫成功但任務未完成」及替代有效解法被誤判等問題。</p>
+
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://www.ithome.com.tw/news/180932" target="_blank" rel="noopener">
+    <b>React2Shell 漏洞遭 AI 協助自動化攻擊，逾 5 萬組憑證失竊</b>
+    <span class="source">iThome</span>
+    <span class="text">研究人員指出，React Server Components 的 React2Shell 漏洞已被用於 AI 協助的自動化攻擊，攻擊者竊得逾 5 萬組憑證。</span>
+  </a></li>
+  
+  <li><a href="https://www.ithome.com.tw/news/180911" target="_blank" rel="noopener">
+    <b>中華電信通報疑有 4.6 萬筆抽獎資料遭未授權存取</b>
+    <span class="source">iThome</span>
+    <span class="text">中華電信表示旗下非關鍵基礎設施系統遭外部攻擊，初步評估約 4.6 萬筆過往抽獎資料疑遭未授權存取，攻擊被描述為利用 AI 發動。</span>
+  </a></li>
+  
+  <li><a href="https://www.ithome.com.tw/news/180909" target="_blank" rel="noopener">
+    <b>AWS 推出 Quick Docs、Sheets、Slides，讓 AI 代理協作編輯</b>
+    <span class="source">iThome</span>
+    <span class="text">AWS 將推出 AI 原生文件、試算表與簡報工具，代理人可共同編輯內容，並依企業資料提出修改建議，預計未來兩個月陸續開放預覽。</span>
+  </a></li>
+  
+  <li><a href="https://www.ithome.com.tw/news/180922" target="_blank" rel="noopener">
+    <b>Grok Build 重寫代理人介面，支援數百個代理並行</b>
+    <span class="source">iThome</span>
+    <span class="text">SpaceXSI 將 Cursor 開發工具整合至 Grok Build 品牌，重寫桌面版代理人視窗，並稱可支援數百個代理人並行運作。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-11-30.html">← 2026-11-30</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
