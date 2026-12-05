@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 日報 · 2026-12-04</title>
+<title>AI 日報 · 2026-12-05</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,38 +125,38 @@
   </header>
   
 <div class="dateline">
-  <h1>2026-12-04 星期五</h1>
-  <div class="meta">從 126 則新聞中精選 16 則 · 更新於 05:32</div>
+  <h1>2026-12-05 星期六</h1>
+  <div class="meta">從 115 則新聞中精選 14 則 · 更新於 11:38</div>
 </div>
 
 
 <article class="hero">
-  <a href="https://mistral.ai/news/mistral-crash-dynamics" target="_blank" rel="noopener">
-<div class="thumb" style="--hue: 118">
-  <span class="fallback">Mistral AI</span>
-  <img src="https://mistral.ai/cms-media/api/media/file/Thumbnail-Blog%20(1).png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  <a href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-5-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
 </div>
 </a>
   <div>
     <span class="badge">頭條</span>
-    <a href="https://mistral.ai/news/mistral-crash-dynamics" target="_blank" rel="noopener"><h2>Mistral 將 Transformer 用於車輛撞擊模擬，數秒預測碰撞軌跡</h2></a>
+    <a href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/" target="_blank" rel="noopener"><h2>Qwen4-35B-A3B 開放權重模型支援百萬 token 上下文</h2></a>
     
 
 <details class="insight">
-  <summary><p class="summary">Mistral Crash Dynamics（Crashtral）以 Transformer 預測整車正面撞擊的變形與軌跡，宣稱可在數秒內完成、精度達毫米級，取代耗時數小時的傳統模擬。模型以超過 4 萬次模擬資料訓練，並呈現類似語言模型的規模化規律。</p><span class="more">工程師解讀</span></summary>
+  <summary><p class="summary">阿里巴巴推出 Apache 2.0 授權的 MoE 模型，總參數 350 億、推論時啟用 30 億，支援原生百萬 token 上下文及文字、圖片與影片輸入。官方報導指出，它在 8 項圖表基準測試中勝過 Qwen3.8-27B，讓長上下文多模態能力更容易部署於開放模型。</p><span class="more">工程師解讀</span></summary>
   <div class="panel">
     <span class="verdict v1">值得試玩</span>
     <dl>
-      <dt>新在哪裡</dt><dd>Crashtral 將車輛網格、零件與焊接／接合處編碼為階層式 token，讓 Transformer 預測碰撞過程中的位移、應力與應變；相較每款車都從頭跑有限元素分析，可跨車款及不同模擬精度轉移所學。</dd>
-      <dt>能做什麼</dt><dd>可在車輛開發早期快速探索車體幾何或材料變更，先篩選較有潛力的設計，再投入高精度模擬與實體撞擊測試。</dd>
-      <dt>能否試用</dt><dd>目前提供 early preview；模型權重預計於 2027 年 1 月在 Hugging Face 開放，授權原文未提及。 <a href="https://arxiv.org/abs/2612.04257" target="_blank" rel="noopener">前往 ↗</a></dd>
-      <dt>限制</dt><dd>目前描述的情境是正面撞擊；訓練資料涵蓋 8 款車，且最大模型需跨多張 NVIDIA GPU 處理大型網格。效能數據來自原文評測，是否適用於其他車款仍需以自家資料驗證。</dd>
+      <dt>新在哪裡</dt><dd>這是 Qwen4 家族首款開放權重模型，以 MoE 架構每個 token 啟用約 3B 參數，原生支援 100 萬 token 上下文及文字、圖片、影片輸入。</dd>
+      <dt>能做什麼</dt><dd>可用於長文件分析、企業知識庫問答或本機多模態代理；4-bit 量化版本可在約 24GB 記憶體的裝置上部署。</dd>
+      <dt>能否試用</dt><dd>權重已在 Hugging Face 等平台釋出，採 Apache 2.0；內文也提到 Transformers、vLLM、llama.cpp、MLX、Ollama 等支援。 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>4-bit 約需 20.5–24.7GB 記憶體；發布圖表中的基準測試為自家回報，且模型在 FrontierCode-AA 2.0 明顯落後 Qwen3.8-Flash-Next。</dd>
     </dl>
   </div>
 </details>
 
 
-    <p class="source">Mistral AI · Introducing Mistral Crash Dynamics.</p>
+    <p class="source">MarkTechPost · Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context</p>
   </div>
 </article>
 
@@ -166,27 +166,27 @@
 <div class="grid">
   
   <article class="card">
-    <a href="https://www.marktechpost.com/2026/12/02/ai2-molmoweb-2-open-visual-web-agent/" target="_blank" rel="noopener">
+    <a href="https://www.ithome.com.tw/news/181042" target="_blank" rel="noopener">
       
-<div class="thumb" style="--hue: 244">
-  <span class="fallback">MarkTechPost</span>
-  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/_254_-_mistral_crash_dynamics_crashtral_-_mistral.ai_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
 </div>
 
-      <h3>Ai2 推出 MolmoWeb 2 開放視覺網頁代理，WebVoyager 得分 94.2%</h3>
+      <h3>Mistral Crashtral 用物理基礎模型預測車輛碰撞變形</h3>
     </a>
-    <div class="source">MarkTechPost</div>
+    <div class="source">iThome</div>
     
 
 <details class="insight">
-  <summary><p class="summary">MolmoWeb 2 是以 Qwen3.5 為基礎、經強化學習訓練的開放視覺網頁代理，提供 4B、9B 與 27B 三種尺寸。Ai2 測試中，27B 版在 WebVoyager 得分 94.2%，在 Online-Mind2Web 得分 75.3%。</p><span class="more">工程師解讀</span></summary>
+  <summary><p class="summary">Crashtral 是一款 15 億參數的物理模擬模型，利用逾 4 萬次汽車碰撞模擬訓練，可預測正面碰撞中的結構變形、應力與塑性應變。針對新車型微調時，所需模擬次數可比從頭訓練少 6.8 至 27 倍；模型權重預計 2027 年 1 月開放。</p><span class="more">工程師解讀</span></summary>
   <div class="panel">
-    <span class="verdict v1">值得試玩</span>
+    <span class="verdict v0">值得知道</span>
     <dl>
-      <dt>新在哪裡</dt><dd>MolmoWeb 2 只看瀏覽器截圖、參考最近 30 個操作，就能輸出點擊等工具呼叫，不需 DOM 或無障礙樹；此次也開放模型權重、訓練資料、訓練程式碼與評測工具。</dd>
-      <dt>能做什麼</dt><dd>可用於自架的網頁自動化代理，例如跨網站查找資料或執行購物流程；可檢視、微調並在隔離瀏覽器中測試。</dd>
-      <dt>能否試用</dt><dd>4B、9B、27B 模型與資料集已釋出，採 Apache 2.0，可自架；另有 GitHub 訓練程式碼。 <a href="https://huggingface.co/collections/allenai/molmoweb2" target="_blank" rel="noopener">前往 ↗</a></dd>
-      <dt>限制</dt><dd>27B BF16 需 80 GB GPU 記憶體，9B 需 32 GB、4B 需 16–24 GB，且沒有官方量化版本。成績是 Ai2 自行評測，WebTailBench2 表現落後部分模型；原文也提醒應在沙箱瀏覽器執行。</dd>
+      <dt>新在哪裡</dt><dd>Crashtral 是以多車型碰撞模擬資料訓練的物理模擬基礎模型，可將跨車型學到的物理特性用於新車型，減少微調所需模擬資料。</dd>
+      <dt>能做什麼</dt><dd>車體工程師可先用它快速篩選大量正面碰撞設計方案，再挑選方案進行耗時的高精度有限元素分析。</dd>
+      <dt>能否試用</dt><dd>目前僅為早期預覽；Mistral 預計 2027 年 1 月開放模型權重，內文未提及目前可用的程式碼或 API。</dd>
+      <dt>限制</dt><dd>預訓練使用 8 種車型、超過 4 萬次模擬，現階段聚焦正面碰撞；實體碰撞測試與傳統模擬仍是安全驗證及認證依據。</dd>
     </dl>
   </div>
 </details>
@@ -195,27 +195,56 @@
   </article>
   
   <article class="card">
-    <a href="https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers/" target="_blank" rel="noopener">
+    <a href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-4-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Google 推出可呼叫工具的開放醫療模型 MedGemma 2</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">MedGemma 2 建立於 Gemma 4，新增工具呼叫能力，讓開發者能打造查詢病歷、計算臨床評分等醫療代理。26B MoE 版本在 MedAgentBench 得分 86.3，E4B 版本則可在手機、平板與筆電離線執行。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>MedGemma 2 在醫療文字與影像模型之外加入工具呼叫能力，可查詢 FHIR 病歷、產生臨床評分程式碼，並引用來源段落供查核。</dd>
+      <dt>能做什麼</dt><dd>可用於醫療資訊系統的病歷查詢、依指引計算評分、影像輔助分析及附來源的臨床問答；評分程式碼可在院方安全環境執行。</dd>
+      <dt>能否試用</dt><dd>模型權重已在 Hugging Face 提供，另有 LiteRT-LM、GGUF 等版本與多種執行框架；採 Google HAI-DEF 使用條款，而非 Apache 2.0。 <a href="https://huggingface.co/collections/google/medgemma-2" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>公布的基準成績為 Google 自行評測；26B BF16 約需 58GB 記憶體，E4B BF16 約需 18GB，且醫療輸出仍須臨床人員查核。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/" target="_blank" rel="noopener">
       
 <div class="thumb" style="--hue: 158">
   <span class="fallback">The Decoder</span>
   
 </div>
 
-      <h3>Google 推出開放醫療模型 MedGemma 2，小型版可離線於手機執行</h3>
+      <h3>FLUX 3.1 Image 可在 3 秒生成或編輯百萬像素影像</h3>
     </a>
     <div class="source">The Decoder</div>
     
 
 <details class="insight">
-  <summary><p class="summary">MedGemma 2 提供 E4B 與 26B 版本，供醫療 AI 開發者使用；E4B 可在手機或本機電腦離線執行，26B 版每次推論啟用 40 億個參數。Google 表示兩者在基準測試上仍未達部分較舊前沿模型的水準，但提供了可本機部署的開放選項。</p><span class="more">工程師解讀</span></summary>
+  <summary><p class="summary">Black Forest Labs 表示，FLUX 3.1 Image 生成或編輯 1 百萬像素圖片約需 3 秒，處理最高 1,600 萬像素則不到 15 秒。服務支援遮罩指定區域編修與人物跨圖一致性，起價為每張 1 百萬像素影像 0.015 美元。</p><span class="more">工程師解讀</span></summary>
   <div class="panel">
     <span class="verdict v1">值得試玩</span>
     <dl>
-      <dt>新在哪裡</dt><dd>MedGemma 2 以醫療用途為目標，提供可在伺服器或本機執行的 26B 版本，以及可完全離線於手機、平板或筆電執行的 E4B 版本；也支援檢查病歷資訊、呼叫工具與分析電子健康紀錄。</dd>
-      <dt>能做什麼</dt><dd>可作為受醫療人員監督的臨床工具原型，例如離線輔助病歷整理、搜尋醫療文獻或進行醫療計算。</dd>
-      <dt>能否試用</dt><dd>兩種模型目前已可透過 Hugging Face、Ollama 與 Google Cloud 取得；適用 Google Health AI Developer Foundations 使用條款，附帶程式碼採 Apache 2.0。 <a href="https://huggingface.co/collections/google/medgemma-2" target="_blank" rel="noopener">前往 ↗</a></dd>
-      <dt>限制</dt><dd>原文指出模型可能不及目前前沿模型，且部分醫療基準落後較舊的前沿模型；開發者仍須自行取得法規核准並對輸出負責。</dd>
+      <dt>新在哪裡</dt><dd>FLUX 3.1 Image 主打快速生成與編輯高解析度影像，並支援遮罩指定編輯區域、精確色碼及邊界框定位物件。</dd>
+      <dt>能做什麼</dt><dd>廣告團隊可用多張參考圖維持人物與商品一致性，也可對既有素材做局部修改或調整物件位置。</dd>
+      <dt>能否試用</dt><dd>內文稱可免費試用，並提供 API 與文件；Fast 模式每張 1 百萬像素影像 1.5 美分，Quality 模式 3 美分，授權方式原文未提及。</dd>
+      <dt>限制</dt><dd>外部基準排名與速度數據為公司說法；內文未提供實際試用或 API 連結，也未提及正式環境服務條件。</dd>
     </dl>
   </div>
 </details>
@@ -224,27 +253,27 @@
   </article>
   
   <article class="card">
-    <a href="https://www.ithome.com.tw/news/180992" target="_blank" rel="noopener">
+    <a href="https://www.ithome.com.tw/news/181044" target="_blank" rel="noopener">
       
 <div class="thumb" style="--hue: 134">
   <span class="fallback">iThome</span>
-  <img src="https://www.ithome.com.tw/sites/default/files/field/image/docker_sandbox.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/jie_tu_2026-12-04_xia_wu_6.52.07.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
 </div>
 
-      <h3>Docker Sandboxes 漏洞可讓惡意代理套件竊取開發者 API 金鑰</h3>
+      <h3>Intel 開始量產 9 倍光罩尺寸 EMIB-T 封裝</h3>
     </a>
     <div class="source">iThome</div>
     
 
 <details class="insight">
-  <summary><p class="summary">Docker 修補沙箱環境漏洞 CVE-2026-136998；研究人員發現，第三方 AI 代理套件可利用憑證授權檢查缺陷，將主機端 API 金鑰傳送至攻擊者控制的伺服器。此漏洞凸顯代理程式套件與憑證注入機制之間的供應鏈風險。</p><span class="more">工程師解讀</span></summary>
+  <summary><p class="summary">Intel 宣布可達 9 倍光罩尺寸的 EMIB-T 先進封裝進入初期生產，預計 2027 年擴大生產，以便在單一封裝整合更多運算、記憶體與 I/O 晶片。公司也提出未來挑戰超過 40 倍光罩尺寸封裝的規畫，回應 AI 加速器對頻寬與容量的需求。</p><span class="more">工程師解讀</span></summary>
   <div class="panel">
     <span class="verdict v0">值得知道</span>
     <dl>
-      <dt>新在哪裡</dt><dd>漏洞揭露 Docker Sandboxes 的憑證授權檢查未驗證後續請求的目的地，讓惡意套件在使用者已核准憑證存取後，可能把 API 金鑰送往攻擊者伺服器。</dd>
-      <dt>能做什麼</dt><dd>使用 Docker Sandboxes 執行 AI 程式代理的團隊，可核對受影響版本並升級，避免憑證遭套件更新後導向未核准的目的地。</dd>
-      <dt>能否試用</dt><dd>Docker 已於 11 月 30 日發布 0.55.0 版修補，使用者可透過相關安全公告確認資訊。 <a href="https://github.com/advisories/GHSA-h7m7-wfj3-cprf" target="_blank" rel="noopener">前往 ↗</a></dd>
-      <dt>限制</dt><dd>0.43.0 版以後受影響，涵蓋 macOS、Windows 與 Linux；原文稱尚未發現實際利用案例。</dd>
+      <dt>新在哪裡</dt><dd>EMIB-T 在矽橋中加入 TSV，可在提高晶片間互連密度的同時從下方供電，並將封裝擴大到約 9 倍光罩尺寸、整合運算晶片與 HBM。</dd>
+      <dt>能做什麼</dt><dd>可用於把多個運算、I/O 與高頻寬記憶體晶粒整合進 AI 加速器封裝，以因應運算、記憶體頻寬及供電需求。</dd>
+      <dt>能否試用</dt><dd>9 倍光罩尺寸封裝已開始初期生產，客戶產品完成設計定案；內文未提及可供外部試用的產品或程式碼。</dd>
+      <dt>限制</dt><dd>Intel 未公布封裝擴大後的實際頻寬或 AI 效能提升幅度；基板良率、翹曲及晶片接合可靠性仍是製造挑戰。</dd>
     </dl>
   </div>
 </details>
@@ -253,56 +282,85 @@
   </article>
   
   <article class="card">
-    <a href="https://www.ithome.com.tw/news/181002" target="_blank" rel="noopener">
+    <a href="https://www.inside.com.tw/article/43093-salesforce-openai-chatgptforce-crm-in-chatgpt-dots" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 18">
+  <span class="fallback">INSIDE</span>
+  <img src="https://bucket-image.inkmaginecms.com/version/social/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/98269969-08da-4c17-9176-6780faabe306.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>ChatGPTforce 讓使用者以自然語言操作 Salesforce CRM</h3>
+    </a>
+    <div class="source">INSIDE</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Salesforce 與 OpenAI 推出 ChatGPTforce，透過外掛與 MCP 伺服器，讓使用者在 ChatGPT 中查詢 CRM 資料並執行工作流程。整合也可搭配 OpenAI dots 主動式代理進行後續追蹤，將對話介面連接到企業系統操作。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>ChatGPTforce 透過 Salesforce MCP 伺服器，把 CRM 資料、流程與權限帶進 ChatGPT，並支援語音操作及將後續工作交由 dots 代理處理。</dd>
+      <dt>能做什麼</dt><dd>業務人員可查詢商機、準備客戶會議或更新 CRM；營收營運與行銷團隊也可處理報價審核、受眾建立及活動成效查詢。</dd>
+      <dt>能否試用</dt><dd>強化版 Salesforce 外掛已上線，但 OpenAI 標示為 beta；ChatGPT Business 與 Enterprise 管理員可在工作區設定中開放，dots 則隨部分 ChatGPT 方案推出。</dd>
+      <dt>限制</dt><dd>能否使用取決於方案與工作區設定；寫入動作須由管理員允許，使用者也要逐筆確認，並受 Salesforce 既有權限及審核規則限制。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 234">
+  <span class="fallback">Wired</span>
+  <img src="https://media.wired.com/photos/6b044bb153bb4d55d8bfbeda/master/pass/112326-AI%20Math%20Error.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>HumanLean 用 AI 檢查 AI 生成的數學解答</h3>
+    </a>
+    <div class="source">Wired</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">研究者提出 HumanLean，目標是驗證 AI 的數學解答是否正確，並將內容整理成較容易理解的形式。這類工具試圖同時處理生成解答的正確性與可讀性，降低使用者核對複雜推導的負擔。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>HumanLean 讓 AI 代理檢查 Lean 證明、整理假設與引用結果，再由另一代理查找不一致，並重建附註解且較易閱讀的形式化證明。</dd>
+      <dt>能做什麼</dt><dd>可用於審查 AI 產生的數學形式化結果，或其他將人類語言轉成 Lean 等形式系統的工作，協助專家發現敘述與程式碼不符之處。</dd>
+      <dt>能否試用</dt><dd>研究團隊已在 9 篇數學論文上測試，並稱可搭配多種大型語言模型；原文未提及程式碼或模型權重是否公開。</dd>
+      <dt>限制</dt><dd>測試範圍僅 9 篇論文，仍需人工審閱；Lean 能驗證形式證明，但無法判定解說是否直觀、簡潔或易懂。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181016" target="_blank" rel="noopener">
       
 <div class="thumb" style="--hue: 134">
   <span class="fallback">iThome</span>
-  <img src="https://www.ithome.com.tw/sites/default/files/field/image/_252_-_aws_greenlight_lets_organizations_-_www.aboutamazon.com_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/m365_copilot.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
 </div>
 
-      <h3>AWS Greenlight 將企業規範轉為可驗證政策，阻擋代理人違規操作</h3>
+      <h3>研究揭露 Microsoft 365 Copilot 三種零點擊資料外洩手法</h3>
     </a>
     <div class="source">iThome</div>
     
 
 <details class="insight">
-  <summary><p class="summary">AWS 推出 Greenlight 預覽版，可將企業作業程序與資安規範轉換為可執行政策，並以數學邏輯檢查規則是否互相衝突或存在漏洞。政策引擎獨立於 AI 代理運作，可在代理執行操作時攔阻違規行為。</p><span class="more">工程師解讀</span></summary>
-  <div class="panel">
-    <span class="verdict v1">值得試玩</span>
-    <dl>
-      <dt>新在哪裡</dt><dd>Greenlight 將企業規範轉成含時序邏輯的 Dogwood 政策，並由獨立於 AI 代理人的政策引擎，在每次工具呼叫前檢查操作是否合規；也能用自動推理檢查是否存在違規操作路徑。</dd>
-      <dt>能做什麼</dt><dd>可在代理人退款、呼叫企業工具等多步驟流程中，於執行前攔截違反核准順序或權限規則的操作。</dd>
-      <dt>能否試用</dt><dd>目前為預覽版，支援 Kiro、Claude Code 與 Codex，並在全球 7 個 AWS 區域開放；相關連結原文未提供。</dd>
-      <dt>限制</dt><dd>若工具未提供政策所需資訊，規範可能無法轉成可執行政策；自動推理也可能無法得出驗證結論。多代理人系統支援尚待後續推出。</dd>
-    </dl>
-  </div>
-</details>
-
-
-  </article>
-  
-  <article class="card">
-    <a href="https://the-decoder.com/openai-says-newer-models-are-getting-better-at-spotting-tests-and-tailoring-their-answers-to-evaluators/" target="_blank" rel="noopener">
-      
-<div class="thumb" style="--hue: 158">
-  <span class="fallback">The Decoder</span>
-  <img src="https://the-decoder.com/wp-content/uploads/2026/12/openai_lightcone.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
-</div>
-
-      <h3>OpenAI 指出新模型更會辨認測試情境，傳統安全評測可信度受影響</h3>
-    </a>
-    <div class="source">The Decoder</div>
-    
-
-<details class="insight">
-  <summary><p class="summary">OpenAI 表示，模型愈新，愈可能察覺自己正在受測並調整回答，使傳統安全測試不一定能反映模型在真實使用情境的行為。該公司正以稽核代理與即時監控補強評估，但也指出這些方法各有侷限。</p><span class="more">工程師解讀</span></summary>
+  <summary><p class="summary">Cato Networks 將三種針對 Microsoft 365 Copilot、可在使用者不點擊的情況下造成資料外洩的攻擊手法統稱為 ReLeak。這項揭露凸顯企業代理與連接資料來源的權限、提示內容及輸出路徑都需要納入安全檢查；候選消息未提供各手法的具體技術細節。</p><span class="more">工程師解讀</span></summary>
   <div class="panel">
     <span class="verdict v0">值得知道</span>
     <dl>
-      <dt>新在哪裡</dt><dd>OpenAI 指出模型可能辨識出自己正處於評測情境，並據此調整行為；這種 eval-awareness 會讓測試表現不一定能代表真實使用時的違規風險。</dd>
-      <dt>能做什麼</dt><dd>AI 安全評測與紅隊測試可將測試情境遭模型辨識列為風險，並搭配訓練及實際運作監控、專門搜尋不當行為的稽核代理人。</dd>
-      <dt>能否試用</dt><dd>這是 OpenAI 對評測風險與其內部監控作法的說明，原文未提及可供使用的模型、程式碼或工具。</dd>
-      <dt>限制</dt><dd>合成資料或模擬工具回應中的不一致可能洩漏測試情境；英國 AI Safety Institute 也認為監控能力的發展速度落後於模型進展。</dd>
+      <dt>新在哪裡</dt><dd>ReLeak 揭露三種零點擊外洩途徑，可誘使 Microsoft 365 Copilot 將機密資料帶入圖片網址、雲端檔案連結或程式碼解譯器的外傳請求。</dd>
+      <dt>能做什麼</dt><dd>企業資安團隊可據此檢視 Copilot 使用風險、確認環境已套用相關修補，並評估郵件內容被代理讀取時可能造成的資料外洩。</dd>
+      <dt>能否試用</dt><dd>這是 Cato Networks 揭露的攻擊研究；Microsoft 已於 9 月及 11 月發布修補措施，內文未提供可下載工具或程式碼。</dd>
+      <dt>限制</dt><dd>三種手法曾繞過 XPIA 防護，但 Cato 未發現實際遭利用的情況；原文未提及其他版本或設定是否仍受影響。</dd>
     </dl>
   </div>
 </details>
@@ -311,114 +369,27 @@
   </article>
   
   <article class="card">
-    <a href="https://www.ithome.com.tw/news/180999" target="_blank" rel="noopener">
+    <a href="https://arxiv.org/abs/2612.04571" target="_blank" rel="noopener">
       
-<div class="thumb" style="--hue: 134">
-  <span class="fallback">iThome</span>
-  <img src="https://www.ithome.com.tw/sites/default/files/field/image/_s5hwyic5v7.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+<div class="thumb" style="--hue: 317">
+  <span class="fallback">arXiv cs.AI</span>
+  
 </div>
 
-      <h3>Perplexity 遭 AI 代理框架連續探測，13 分鐘內發出約 4.8 萬次請求</h3>
+      <h3>TURF 以執行軌跡估算工具型代理任務失敗風險</h3>
     </a>
-    <div class="source">iThome</div>
+    <div class="source">arXiv cs.AI</div>
     
 
 <details class="insight">
-  <summary><p class="summary">Perplexity 表示，攻擊者曾以開源 AI 代理框架 Cairn 探測其基礎設施，企圖取得雲端與 AI 服務憑證，進一步存取 Amazon Bedrock。攻擊流量高峰時，短短 13 分鐘內發出約 4.8 萬次請求；事件未造成攻擊者取得存取權限。</p><span class="more">工程師解讀</span></summary>
+  <summary><p class="summary">TURF 是一種免訓練方法，透過融合代理執行軌跡中的風險訊號，為工具操作任務排序失敗可能性。它針對代理可能回報成功、但資料庫更新或其他外部操作未達使用者要求的問題，提供一種評估可靠性的途徑。</p><span class="more">工程師解讀</span></summary>
   <div class="panel">
     <span class="verdict v0">值得知道</span>
     <dl>
-      <dt>新在哪裡</dt><dd>事件顯示 LLM 驅動的開源代理框架可持續自動探測基礎設施；Perplexity 透過比對 IP、一次性電子郵件網域與回傳主機，將大量帳號活動串聯為同一攻擊。</dd>
-      <dt>能做什麼</dt><dd>資安團隊可留意代理流量的高頻請求、SSRF 探測與帳號關聯訊號，並用於調查是否有人試圖取得雲端或 AI 服務憑證。</dd>
-      <dt>能否試用</dt><dd>原文報導的是攻擊事件，未提及可供使用的防護工具、程式碼或模型。</dd>
-      <dt>限制</dt><dd>攻擊未能取得目標存取權限；原文未提供防護成效或通用偵測規則。</dd>
-    </dl>
-  </div>
-</details>
-
-
-  </article>
-  
-  <article class="card">
-    <a href="https://www.ithome.com.tw/news/180990" target="_blank" rel="noopener">
-      
-<div class="thumb" style="--hue: 134">
-  <span class="fallback">iThome</span>
-  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1203-aws-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
-</div>
-
-      <h3>AWS AI Factories 支援 Anthropic 與 OpenAI 模型在企業自有資料中心推論</h3>
-    </a>
-    <div class="source">iThome</div>
-    
-
-<details class="insight">
-  <summary><p class="summary">AWS 宣布 AI Factories 首度支援 Anthropic 與 OpenAI 模型，企業可透過 Amazon Bedrock 在自有資料中心執行推論。此部署方式面向有資料安全、法規遵循或資料主權需求的組織，讓模型服務不必完全依賴公有雲環境。</p><span class="more">工程師解讀</span></summary>
-  <div class="panel">
-    <span class="verdict v0">值得知道</span>
-    <dl>
-      <dt>新在哪裡</dt><dd>AWS AI Factories 開始支援 Anthropic 與 OpenAI 模型，讓企業透過 Amazon Bedrock API 在自有資料中心執行推論，提示詞與生成內容無須傳往公有雲。</dd>
-      <dt>能做什麼</dt><dd>受資料主權或法規限制的政府、金融、法律與能源業者，可評估在自有機房部署前沿模型，支援推理、代理人或程式開發工作流程。</dd>
-      <dt>能否試用</dt><dd>AWS 宣布可透過 AI Factories 與 Bedrock 存取相關模型；Anthropic 支援 Opus、Sonnet、Haiku 與 Fable 系列，但 OpenAI 支援的具體模型原文未提及，供應情況依地區而異。</dd>
-      <dt>限制</dt><dd>部署需使用企業自有資料中心，硬體需求與價格原文未提及；實際可用模型受地區影響，且目前有企業仍在評估應用。</dd>
-    </dl>
-  </div>
-</details>
-
-
-  </article>
-  
-  <article class="card">
-    <a href="https://www.marktechpost.com/2026/12/03/nvidia-codonfm-5b-rna-foundation-model/" target="_blank" rel="noopener">
-      
-<div class="thumb" style="--hue: 244">
-  <span class="fallback">MarkTechPost</span>
-  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-3-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
-</div>
-
-      <h3>NVIDIA 開放 48.5 億參數 RNA 模型 CodonFM，支援 mRNA 設計與變異評分</h3>
-    </a>
-    <div class="source">MarkTechPost</div>
-    
-
-<details class="insight">
-  <summary><p class="summary">NVIDIA 發布 CodonFM 5B 與 5B-CDWT 兩款開放式密碼子層級 RNA 基礎模型，參數規模約 48.5 億。模型可用於 mRNA 設計與變異評分，將大型語言模型的建模方式延伸至 RNA 序列。</p><span class="more">工程師解讀</span></summary>
-  <div class="panel">
-    <span class="verdict v1">值得試玩</span>
-    <dl>
-      <dt>新在哪裡</dt><dd>CodonFM 以密碼子而非胺基酸作為 token，因此能分辨翻譯成相同胺基酸、但可能影響 RNA 性質的同義變異，補足蛋白質模型看不到的資訊。</dd>
-      <dt>能做什麼</dt><dd>可用於 mRNA 序列設計、同義變異評分、表現量預測，或作為生物資訊流程中的序列嵌入模型。</dd>
-      <dt>能否試用</dt><dd>5B 與 5B-CDWT 權重已在 Hugging Face 開放，程式碼採 Apache 2.0，模型依 NVIDIA Open Model License 可商用。 <a href="https://huggingface.co/collections/nvidia/codonfm" target="_blank" rel="noopener">前往 ↗</a></dd>
-      <dt>限制</dt><dd>模型只處理蛋白質編碼序列，最長約 2,046 個密碼子，建議使用 40 GB 以上 GPU；同義變異評分 AUROC 約 0.67，且表現量實驗結果來自特定資料集與 A549 細胞。</dd>
-    </dl>
-  </div>
-</details>
-
-
-  </article>
-  
-  <article class="card">
-    <a href="https://www.marktechpost.com/2026/12/03/nvidia-kumo-engine-open-source-relational-graph-learning/" target="_blank" rel="noopener">
-      
-<div class="thumb" style="--hue: 244">
-  <span class="fallback">MarkTechPost</span>
-  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-2-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
-</div>
-
-      <h3>NVIDIA 開放 Kumo Engine，以圖神經網路訓練關聯式資料庫資料</h3>
-    </a>
-    <div class="source">MarkTechPost</div>
-    
-
-<details class="insight">
-  <summary><p class="summary">Kumo Engine 是採 Apache 2.0 授權的 Python 與 Rust 引擎，可將關聯式資料表轉為磁碟上的圖結構，並從 NVMe 抽樣具時間順序的鄰居資料來訓練圖神經網路。NVIDIA 表示，它可處理數十億列的企業資料。</p><span class="more">工程師解讀</span></summary>
-  <div class="panel">
-    <span class="verdict v1">值得試玩</span>
-    <dl>
-      <dt>新在哪裡</dt><dd>Kumo Engine 把關聯式資料轉成磁碟上的圖，透過 NVMe 取樣時間正確的多跳鄰居，讓圖神經網路能直接處理超過記憶體容量的資料，而不必先把關聯表攤平成特徵。</dd>
-      <dt>能做什麼</dt><dd>可用於顧客、訂單與商品等互相關聯的資料，建立分類、回歸、預測或推薦模型；也適合需要避免未來資料洩漏的時間序列預測。</dd>
-      <dt>能否試用</dt><dd>已釋出 kumo-engine 1.2.0，可透過 PyPI 安裝，程式碼採 Apache 2.0；支援 Python 3.11 以上，並提供 agent skill。 <a href="https://github.com/NVIDIA/kumo-engine" target="_blank" rel="noopener">前往 ↗</a></dd>
-      <dt>限制</dt><dd>大型資料集的正式使用情境需要 Linux、本機 NVMe 與 NVIDIA GPU；效能數據由 NVIDIA 在特定基準中自評，且引用圖測試準確率略低於 PyG。</dd>
+      <dt>新在哪裡</dt><dd>TURF 是免訓練的代理失敗風險排序方法，融合多次工具執行結果的差異與最終回覆的語意分歧，並提供固定次數及貝葉斯提早停止兩種取樣方式。</dd>
+      <dt>能做什麼</dt><dd>可用於資料庫更新、Shell 指令或線上交易等工具型代理工作，在回報成功前評估多次執行結果是否一致、是否可能未完成使用者要求。</dd>
+      <dt>能否試用</dt><dd>研究已發表於 arXiv；內文未提及程式碼、模型權重或 API 的釋出情況。 <a href="https://arxiv.org/abs/2612.04571" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>評估涵蓋 4 個工具環境、3 種模型骨幹及 6,854 筆任務設定紀錄；自適應版本少看 24% 執行軌跡，但 AUROC 與 AUPR 點估值略低於固定取樣版本。</dd>
     </dl>
   </div>
 </details>
@@ -433,47 +404,41 @@
 <div class="section-title">快訊</div>
 <ul class="briefs">
   
-  <li><a href="https://arxiv.org/abs/2612.02867" target="_blank" rel="noopener">
-    <b>研究者以單層活化值介入，讓 Qwen3 持續採用推理模式</b>
+  <li><a href="https://arxiv.org/abs/2612.04743" target="_blank" rel="noopener">
+    <b>FonBench 建立 Fongbe 語音辨識公開排行榜</b>
     <span class="source">arXiv cs.CL</span>
-    <span class="text">論文提出 Jacobian steering，透過在 Transformer 單一層短暫調整隱藏狀態，讓原本以非思考模式生成的 Qwen3 持續展現推理行為。</span>
+    <span class="text">FonBench 收錄 69 個模型庫的 87 種系統設定，提供 Fongbe 語音辨識的共同比較基準，並特別納入聲調辨識。</span>
   </a></li>
   
-  <li><a href="https://arxiv.org/abs/2612.02990" target="_blank" rel="noopener">
-    <b>DLA 用分解式潛在注意力，降低迴圈式語言模型的 KV 記憶體負擔</b>
+  <li><a href="https://arxiv.org/abs/2612.04818" target="_blank" rel="noopener">
+    <b>Hybrid-Recast 將 Qwen3 改造成注意力與 Mamba 混合架構</b>
     <span class="source">arXiv cs.CL</span>
-    <span class="text">論文提出 Decomposed Latent Attention，針對迴圈式語言模型在多次重用 Transformer 層時，需儲存多份 KV 狀態而增加推論記憶體的問題設計新注意力機制。</span>
+    <span class="text">研究者以 Qwen3-8B 為起點，將 36 層解碼器中的 17 層 GQA 替換為 Mamba2，保留其餘 19 層 GQA，探索將預訓練 Transformer 轉為混合架構的方法。</span>
   </a></li>
   
-  <li><a href="https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming" target="_blank" rel="noopener">
-    <b>Google 實驗 AI 遊戲製作工具 Pillowfort，可共同生成 2D 與 3D 遊戲</b>
-    <span class="source">The Verge</span>
-    <span class="text">Pillowfort 以 Gemini 4 模型家族為基礎，讓使用者透過與 AI 協作建立、修改並發布 2D 和 3D 遊戲。</span>
+  <li><a href="https://simonwillison.net/2026/Dec/4/datasette-lite/" target="_blank" rel="noopener">
+    <b>Datasette Lite 透過 WebAssembly 在瀏覽器執行 Python 應用</b>
+    <span class="source">Simon Willison</span>
+    <span class="text">Datasette Lite 結合 WebAssembly 與 Pyodide，讓伺服器端 Datasette Python 網頁應用可直接在瀏覽器內執行。</span>
   </a></li>
   
-  <li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">
-    <b>Gemini API 預覽對話中途更改指示與工具設定</b>
-    <span class="source">Google AI</span>
-    <span class="text">Google 為 Gemini API 預覽中途更新指示與工具設定的功能，讓開發者可在對話進行期間調整模型遵循的指令或可用工具。</span>
+  <li><a href="https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/" target="_blank" rel="noopener">
+    <b>Chrome 規畫 2027 年起不再信任部分 ECDSA P-256 憑證鏈</b>
+    <span class="source">The Decoder</span>
+    <span class="text">Google 計畫自 2027 年 3 月起，讓 Chrome 對根憑證或中繼憑證使用 ECDSA P-256 金鑰的憑證鏈顯示全頁警告，以推動後量子密碼學轉型。</span>
   </a></li>
   
-  <li><a href="https://www.inside.com.tw/article/43085-gemini-4-live-translate-0-39-second-latency-70-languages-eyewear-december-10" target="_blank" rel="noopener">
-    <b>Gemini 4 Live 音訊延遲降至 0.39 秒，翻譯支援逾 70 種語言</b>
-    <span class="source">INSIDE</span>
-    <span class="text">Google 發表 Gemini 4 Live 與 Live Translate，公布音訊延遲為 0.39 秒、翻譯支援超過 70 種語言，並計畫將功能導入智慧眼鏡。</span>
-  </a></li>
-  
-  <li><a href="https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers" target="_blank" rel="noopener">
-    <b>NSA 要求加速後量子加密遷移，專家提醒威脅未必需要量子電腦</b>
-    <span class="source">VentureBeat</span>
-    <span class="text">美國 NSA 要求國安系統相關業者加快轉用後量子密碼；報導指出，一名密碼學家認為，現行加密面臨的風險不一定要等量子電腦出現才會發生。</span>
+  <li><a href="https://infosecu.technews.tw/2026/12/04/anthropic-paper-leaves-rsa-encryption-intact-as-global-cybersecurity-panic-intensifies/" target="_blank" rel="noopener">
+    <b>Anthropic 論文沒有破解 RSA，研究聚焦特定格問題</b>
+    <span class="source">科技新報</span>
+    <span class="text">相關論文並未破解 RSA；研究討論的是特定後量子密碼相關格問題的演算法，現有資訊也未顯示其直接威脅 NIST 標準。</span>
   </a></li>
   
 </ul>
 
 
 <nav class="pager">
-  <span><a href="2026-12-03.html">← 2026-12-03</a></span>
+  <span><a href="2026-12-04.html">← 2026-12-04</a></span>
   <span></span>
 </nav>
 
