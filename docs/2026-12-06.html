@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-06</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-06 星期日</h1>
+  <div class="meta">從 39 則新聞中精選 13 則 · 更新於 11:12</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/gpt_aisi.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/" target="_blank" rel="noopener"><h2>OpenAI 新模型首次無人介入攻破複雜模擬網路</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">英國 AI 安全研究所（AISI）花五個月打造迄今最困難的模擬網路，OpenAI 的 GPT-6 Astra 與 GPT-6.2 Astra 首次嘗試就成功入侵。GPT-6.2 Astra 在 12 次測試中全數成功，最快約五小時完成、成本約 50 美元。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>GPT-6 Astra 系列在沒有預設攻擊路徑的模擬網路中，自行提出假設、建立工具並找出攻擊向量，首次嘗試即成功入侵。</dd>
+      <dt>能做什麼</dt><dd>可用於評估模型的自主網路攻擊能力，並協助資安團隊了解防禦測試需要涵蓋的風險。</dd>
+      <dt>能否試用</dt><dd>原文未提及模型是否開放取得或提供試用。</dd>
+      <dt>限制</dt><dd>測試沒有網路連線或人類防守者，且模型的資安防護關閉、初始入侵設定有錯誤；成果不宜直接套用到真實攻擊情境。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">The Decoder · OpenAI&#39;s latest AI models can now break into a complex simulated network without any human help</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/minimax_m4.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>MiniMax M4 以不到半價達到開源模型基準領先水準</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">MiniMax 發布支援文字與影像的 M4，在基準測試中與 Kimi K3.1 Pro 相當，但任務成本不到一半。該模型也可在華為晶片上執行。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>M4 是支援文字與影像的 MoE 模型，具備百萬 token 上下文，並以 MSA2、MFlashKV 將大量 KV cache 移至 SSD；文中稱其基準分數與 Kimi K3.1 Pro 持平、單項任務成本不到一半。</dd>
+      <dt>能做什麼</dt><dd>可透過 API 或 MiniMax Code 試做長上下文文字與影像任務；待權重釋出後，也可評估自行部署及在國產晶片上的推理。</dd>
+      <dt>能否試用</dt><dd>目前可透過 MiniMax API、M Plan 和 MiniMax Code 使用；權重預計完成安全審查後發布，授權尚未公布。 <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>成本與分數是文中引用的 Artificial Analysis 評測結果；公司稱公開版已限制資安能力，權重及授權細節尚未公布。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/harness-bitter-lesson-generated-image-gpt-image-2-6-sunburst.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Freehand 讓模型自行管理 Bash 與記憶，11 項測試全勝</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Freehand 提供語言模型 Bash shell，讓模型自行管理記憶，而非依賴預先設計的 Agent 執行框架。在與 OpenAI、Anthropic、Google 模型搭配的 11 項比較中，Freehand 全數勝過開發者自家框架，平均每項任務成本約減半；固定指令也讓較小模型得分提高。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Freehand 是讓語言模型掌控幾乎所有決策的 agent harness；文章標題稱其在 11 項測試全勝，內文則只說明它會提供模型執行 Bash 指令、接收結果等周邊軟體。</dd>
+      <dt>能做什麼</dt><dd>可作為研究模型如何自行決定工具操作與任務流程的 agent 架構。</dd>
+      <dt>能否試用</dt><dd>原文未提及程式碼、模型或試用方式是否公開。</dd>
+      <dt>限制</dt><dd>原文未提及 11 項測試的內容、比較基準或實際表現細節。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-7-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Sakana AI 提出 HilbNets，統一多種幾何深度學習架構</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">HilbNets 讓網路中的每個點承載一個函數，並將圖卷積、sheaf 與 gauge 網路納入同一套幾何深度學習框架。研究團隊並提出收斂性與可遷移性證明。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>HilbNets 讓空間中的每個點承載完整函數，並以可學習的訊號傳輸規則統一表達多種幾何深度學習架構，包含圖卷積、sheaf 與 gauge-equivariant 網路。</dd>
+      <dt>能做什麼</dt><dd>可試用於交通感測器時間序列預測等圖資料任務，並比較不同傳輸規則對預測誤差的影響。</dd>
+      <dt>能否試用</dt><dd>程式碼已在 GitHub 以 MIT 授權開源，論文亦已公開；文中列出的環境為 Python 3.11 與 PyTorch 2.2.2。 <a href="https://github.com/clabat9/hilbnet" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>目前實驗主要涵蓋 METR-LA 和 PEMS-BAY；HilbNets 在文中仍輸給 STAEformer，整體證據屬初步結果。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.qbitai.com/2026/12/515458.html" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+
+      <h3>MiniCPM5 推出 15B MoE 模型，活躍參數僅 2.5B</h3>
+    </a>
+    <div class="source">量子位</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">新開源模型 MiniCPM5 採用 15B 總參數、2.5B 活躍參數的架構，主打可在手機上執行。候選報導稱其在數學競賽能力上有所突破，但未提供更多基準數字。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>MiniCPM5-15B-A2.5B 以 15B 總參數、每 token 約啟用 2.5B 參數的稀疏 MoE 架構，搭配前瞻專家調度，主打在端側執行推理與工具任務。</dd>
+      <dt>能做什麼</dt><dd>可在本機接入程式碼 Agent，處理修改程式、執行測試，也可整理本地檔案，適合不希望將資料上傳的情境。</dd>
+      <dt>能否試用</dt><dd>文章實測了本機 4-bit 量化版，並描述其接入 OpenCode 的使用方式；原文未提及權重下載位置或授權，且本則沒有提供相關連結。</dd>
+      <dt>限制</dt><dd>實測包含特定設備與量化設定，部分結果是文章展示的任務案例；模型也曾在策略題中算出可行但非最優的答案，授權與部署成本原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.qbitai.com/2026/12/515552.html" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+
+      <h3>DeepSeek 將循環結構引入 Transformer 編碼器</h3>
+    </a>
+    <div class="source">量子位</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">報導指出，DeepSeek 新架構在 Transformer 編碼器中加入循環計算，能以四張 GPU 執行八輪循環。候選資訊未提供與既有架構的效能比較或訓練成本數字。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>研究將 Loop Transformer 的循環結構放入編碼器，結合跨層共享與只保留末輪 KV cache，文中報告全域 KV cache 占用可降至傳統方案的 1/36.8。</dd>
+      <dt>能做什麼</dt><dd>可研究用於長上下文模型推理服務，在 GPU 記憶體有限時提高可同時承載的請求數。</dd>
+      <dt>能否試用</dt><dd>原文未提及程式碼、模型權重或 API 是否公開。</dd>
+      <dt>限制</dt><dd>循環 8 輪仍需實際執行 8 輪計算；文中報告單步解碼耗時是未循環版本的 3.95 倍，且測試是在特定模型與硬體配置下進行。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 14">
+  <span class="fallback">OpenAI</span>
+  <img src="https://images.ctfassets.net/kftzwdyauwt9/2MJtI9kaVZZBILsFWfrO3Y/820e9939bd9ffdd70ee79e74cca8b6de/joint-statement-openai-anthropic-cryptography-social.png?w=1600&amp;h=900&amp;fit=fill" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI 與 Anthropic 確認發現網路加密弱點，但後量子標準不受影響</h3>
+    </a>
+    <div class="source">OpenAI</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">兩家公司表示，在測試尚未發布的模型時，各自發現部分網路加密所依據的數學機制存在弱點，並已通報相關單位。聲明強調這不代表目前的網路加密已遭攻破，NIST 後量子密碼標準也不受影響；兩家公司支持加快採用後量子標準。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>OpenAI 與 Anthropic 分別在測試未發布模型時發現既有網路密碼學的數學弱點；聲明指出這些弱點不影響 NIST 後量子標準。</dd>
+      <dt>能做什麼</dt><dd>可作為加速規劃後量子密碼遷移的風險訊號；原文提到兩家公司也將自身系統的遷移時程提前。</dd>
+      <dt>能否試用</dt><dd>發現細節與方法未公開，存取受到限制；相關連結指向格密碼研究資料，原文說明該研究與此次發現無關。</dd>
+      <dt>限制</dt><dd>原文稱目前不是對大眾的即時威脅，也不影響 NIST 後量子標準；具體弱點與發現方法未披露。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/rival-ai-labs-anthropic-and-openai-are-working-together-to-figure-out-when-new-models-become-too-powerful-too-fast/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/anthropic_openai-2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI 與 Anthropic 探討新模型能力過快成長時的共同限制</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">兩家 AI 實驗室正討論如何判斷新模型是否快速強大到需要共同設限。Anthropic 同時公開內部預訓練 loss curve，但提醒單一訓練指標無法完整反映模型能力進展。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Anthropic 首次公開內部的預訓練 loss curve，但同時提醒這項指標不能單獨用來衡量模型進展，並與 OpenAI 討論是否對能力成長更快的模型採取共同限制。</dd>
+      <dt>能做什麼</dt><dd>可供 AI 團隊在追蹤預訓練進展與討論模型治理時，把 loss curve 當成需審慎解讀的觀察指標。</dd>
+      <dt>能否試用</dt><dd>原文未提及可供試用的模型、工具或程式碼。</dd>
+      <dt>限制</dt><dd>文章指出不能只靠預訓練 loss curve 衡量進展；共同限制的具體內容與執行方式原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://www.ithome.com.tw/news/181049" target="_blank" rel="noopener">
+    <b>數產署更正台灣語音資料集授權，確認示範語料未用於訓練</b>
+    <span class="source">iThome</span>
+    <span class="text">數產署表示 Taiwan Tongues ASR CE 公開的國語、台語與英語示範語料取自 Mozilla Common Voice 22.0，未用於模型訓練；修正授權資訊後將以 CC0 重新釋出。</span>
+  </a></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">
+    <b>Datasette Agent 新增 SQLite 資料分析助理</b>
+    <span class="source">Simon Willison</span>
+    <span class="text">Datasette Agent 可協助分析與探索 SQLite 資料，並整合 Datasette Charts。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists/" target="_blank" rel="noopener">
+    <b>YouTube 加入歌手聲音仿冒偵測工具</b>
+    <span class="source">The Decoder</span>
+    <span class="text">YouTube 將推出偵測 AI 仿冒參與計畫歌手聲音的工具，並調整全 AI 生成歌曲的訂閱分潤資格。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/doordash-confirms-hackers-used-ai-tools-to-breach-customer-data-across-four-countries/" target="_blank" rel="noopener">
+    <b>DoorDash 稱駭客利用 AI 工具入侵並外洩用戶資料</b>
+    <span class="source">The Decoder</span>
+    <span class="text">DoorDash 表示駭客利用 AI 工具取得美國、加拿大、澳洲與紐西蘭用戶的姓名、電子郵件及配送地址，付款資料未受影響。</span>
+  </a></li>
+  
+  <li><a href="https://www.qbitai.com/2026/12/515507.html" target="_blank" rel="noopener">
+    <b>OpenAI 宣稱找到反例，挑戰四維光滑龐加萊猜想</b>
+    <span class="source">量子位</span>
+    <span class="text">報導稱 OpenAI 以兩條技術路線搜尋四維空間反例，並宣稱已證偽四維光滑龐加萊猜想；候選資訊未提供證明細節。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-05.html">← 2026-12-05</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
