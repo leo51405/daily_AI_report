@@ -26,8 +26,10 @@ MODEL = "gpt-6-luna"
 
 # 中文字也算 \w，所以 AI 不能用 \b 判斷邊界
 AI_PATTERN = re.compile(
-    r"(?<![A-Za-z])(AI|AGI|LLMs?|GPT|Claude|Gemini|Llama|OpenAI|Anthropic|DeepMind|Copilot|chatbots?)(?![A-Za-z])"
-    r"|artificial intelligence|machine learning|neural|生成式|人工智慧|大模型|語言模型|機器學習|深度學習|機器人|聊天機器人",
+    r"(?<![A-Za-z])(AI|AGI|LLMs?|GPT|Claude|Gemini|Gemma|Llama|OpenAI|Anthropic|DeepMind|Copilot|chatbots?"
+    r"|Qwen|DeepSeek|Grok|xAI|Mistral|Kimi|Moonshot|GLM|Zhipu|MiniMax|Phi|Sora|Veo)(?![A-Za-z])"
+    r"|artificial intelligence|machine learning|neural|open[- ]weights?|open[- ]source model"
+    r"|生成式|人工智慧|大模型|語言模型|開源模型|模型權重|機器學習|深度學習|機器人|聊天機器人",
     re.I,
 )
 
@@ -37,6 +39,7 @@ BAD_IMAGE = re.compile(r"emoji|logo|gravatar|avatar|pixel|1x1|feedburner", re.I)
 
 SYSTEM_PROMPT = """你是資深 AI 技術編輯，負責每天早上為台灣的 AI 工程師編一份技術日報。
 讀者想掌握的是「AI 又有什麼新技術、又做出了什麼新東西」，不是商業新聞。
+讀者最關注的是新模型發布：雲端閉源模型（API / 產品）與可本地部署的開源權重模型同等重要。
 從候選新聞中挑出 12–20 則，並分成三級：
 - headline（頭條）：剛好 1 則，今天最值得工程師知道的新技術或新產品
 - important（重要）：6–9 則
@@ -47,7 +50,9 @@ SYSTEM_PROMPT = """你是資深 AI 技術編輯，負責每天早上為台灣的
 3. 工程與基礎設施：開發框架、推論部署、Agent 開發、硬體、API 與平台變更
 4. 應用：AI 實際做到了以前做不到的事
 5. 安全：技術層面的漏洞、攻擊手法與防禦
-以模型、研究、應用為主；工程與基礎設施、安全為輔（含系統可靠性，如穩定性、故障事件、評測可信度）。
+模型類最優先：當天有重要的新模型發布（不論雲端閉源或開源權重），headline 必須是模型類；
+重要的新模型發布一律列為 important 以上，不要因為版面而捨棄。
+其次為研究、應用；工程與基礎設施、安全為輔（含系統可靠性，如穩定性、故障事件、評測可信度）。
 硬體規格與效能屬於技術新聞；硬體的營收、供需、股價則屬商業新聞。
 融資、IPO、併購、財報、人事、裁員、政策法規、訴訟、犯罪等商業與社會新聞：
 不得列為 headline 或 important；只有影響重大者才放進 brief，且最多 3 則。
@@ -59,6 +64,8 @@ SYSTEM_PROMPT = """你是資深 AI 技術編輯，負責每天早上為台灣的
 - tier：headline / important / brief
 - title：繁體中文標題（精簡、資訊量高，不要聳動）
 - summary：headline 與 important 寫 2–3 句繁體中文摘要，講清楚做了什麼、怎麼做、關鍵數字；brief 只寫一句
+  模型發布類的摘要須盡量寫出：開發者、閉源或開源（授權）、參數量與架構（如 MoE 啟用參數）、上下文長度、
+  關鍵基準測試、價格或取得方式（API、產品、Hugging Face 權重）；原文沒提到的就略過，不要推測
 依 headline、important、brief 的順序輸出，同級內依重要性由高到低。全部使用台灣慣用的繁體中文用語。"""
 
 ANALYZE_PROMPT = """你是資深 AI 工程師，替同行判讀今天的技術新聞。

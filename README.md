@@ -2,34 +2,15 @@
 
 每天早上自動從約 31 個來源（英文科技媒體、AI 公司官方部落格、工程師電子報、Reddit / Hacker News / 論文、中文媒體）抓取過去 24 小時的新聞，由 OpenAI 模型以 AI 工程師的角度挑出新技術、新產品與研究重點（財經商業新聞只列快訊）並寫成繁中摘要，發布到 GitHub Pages。
 
-## 流程
+## 關鍵字過濾
 
-```
-GitHub Actions（每天 UTC 22:30 = 台灣 06:30）
- → main.py 抓 RSS（sources.py）→ 去重
- → OpenAI（gpt-6-luna）精選並寫繁中標題、摘要、為何重要
- → data/YYYY-MM-DD.json
- → docs/index.html（最新）、docs/YYYY-MM-DD.html、docs/archive.html
- → commit 回 repo → GitHub Pages 發布
-```
+`sources.py` 中標記 `"filter": True` 的來源（VentureBeat、NVIDIA、iThome、INSIDE），標題或摘要需命中以下任一關鍵字才保留（不分大小寫，定義於 `main.py` 的 `AI_PATTERN`）：
 
-## 部署步驟
+- 英文縮寫 / 名稱（需為獨立單字）：`AI`、`AGI`、`LLM` / `LLMs`、`GPT`、`Claude`、`Gemini`、`Gemma`、`Llama`、`OpenAI`、`Anthropic`、`DeepMind`、`Copilot`、`chatbot` / `chatbots`、`Qwen`、`DeepSeek`、`Grok`、`xAI`、`Mistral`、`Kimi`、`Moonshot`、`GLM`、`Zhipu`、`MiniMax`、`Phi`、`Sora`、`Veo`
+- 英文詞組：`artificial intelligence`、`machine learning`、`neural`、`open weights`、`open-source model`
+- 中文：生成式、人工智慧、大模型、語言模型、開源模型、模型權重、機器學習、深度學習、機器人、聊天機器人
 
-1. 在 GitHub 建立新 repo（例如 `daily-ai-report`），把這個資料夾推上去：
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Initial commit"
-   git remote add origin https://github.com/<你的帳號>/daily-ai-report.git
-   git push -u origin main
-   ```
-2. repo → **Settings → Secrets and variables → Actions → New repository secret**
-   名稱 `OPENAI_API_KEY`，值填你的 OpenAI API key（[platform.openai.com](https://platform.openai.com/api-keys) 取得）。
-3. repo → **Settings → Pages** → Source 選 **Deploy from a branch**，Branch 選 `main`、資料夾選 `/docs`。
-4. repo → **Actions → Daily AI Report → Run workflow** 手動跑第一次。
-5. 完成後網站在 `https://<你的帳號>.github.io/daily-ai-report/`。
-
-之後每天會自動更新。
+另外，Hacker News 的 feed URL 本身帶有查詢條件：`AI OR LLM OR GPT OR Claude OR OpenAI OR Gemini OR Anthropic OR Llama OR Qwen OR DeepSeek OR Grok OR Mistral OR Kimi OR Gemma`，且分數 ≥ 100。
 
 ## 本機執行
 

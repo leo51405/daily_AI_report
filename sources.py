@@ -27,7 +27,7 @@ SOURCES = [
     {"name": "Ahead of AI", "url": "https://magazine.sebastianraschka.com/feed"},
     # 社群 / 論文
     {"name": "r/LocalLLaMA", "url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=day"},
-    {"name": "Hacker News","url": "https://hnrss.org/newest?q=AI+OR+LLM+OR+GPT+OR+Claude+OR+OpenAI+OR+Gemini&points=100"},
+    {"name": "Hacker News","url": "https://hnrss.org/newest?q=AI+OR+LLM+OR+GPT+OR+Claude+OR+OpenAI+OR+Gemini+OR+Anthropic+OR+Llama+OR+Qwen+OR+DeepSeek+OR+Grok+OR+Mistral+OR+Kimi+OR+Gemma&points=100"},
     {"name": "HF Daily Papers", "url": "https://papers.takara.ai/api/feed"},
     {"name": "arXiv cs.AI", "url": "https://rss.arxiv.org/rss/cs.AI"},
     {"name": "arXiv cs.CL", "url": "https://rss.arxiv.org/rss/cs.CL"},
