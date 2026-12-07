@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-07</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-07 星期一</h1>
+  <div class="meta">從 52 則新聞中精選 14 則 · 更新於 11:24</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-8-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/" target="_blank" rel="noopener"><h2>Amazon 開源 Chronos-3 時序模型，最大 15 億參數、支援 32K 上下文</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">Amazon 發布 Chronos-3 時序基礎模型系列，參數規模從 2,500 萬到 15 億，採 Apache 2.0 授權。模型可零樣本預測、支援 32K 上下文，並能以文字備註（例如節日或產品上市資訊）調整預測；可依授權取得模型權重。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>除了零樣本預測單變量、多變量與共變數資料，Chronos-3 還能以文字事件引導預測，例如用假日描述調整電力需求；上下文最長 32,768 步，並輸出 103 個分位數。</dd>
+      <dt>能做什麼</dt><dd>適合用於電力需求、零售銷售或雲端用量等預測情境，將假日、遷移等歷史資料未涵蓋的事件描述納入預測。</dd>
+      <dt>能否試用</dt><dd>模型權重有 5 種尺寸，以 Apache 2.0 授權釋出，也可透過 chronos-forecasting 套件使用；文字引導功能需搭配 Qwen3 Embedding 與 Amazon Bedrock 上的 Claude。 <a href="https://huggingface.co/amazon/chronos-3-base" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>Base 與 Large 需要 GPU；文字引導另需下載約 1.2GB 的編碼器並具備 AWS 憑證。基準分數為 Amazon 自行回報，且文字引導仍略遜於 Opus 直接修訂預測；微調功能尚未推出。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">MarkTechPost · Amazon Releases Chronos-3, a 1.5B Time Series Model Steered by Text</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  
+</div>
+
+      <h3>Ai2 用 17.52 美元打造搜尋環境，訓練出 40 億參數研究代理</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Ai2 在自建的模擬搜尋環境訓練 DR Tulu 2 研究代理，建置成本為 17.52 美元，無須使用商業搜尋 API。這個 40 億參數模型在 10 項測試中有 9 項勝過較大型開源競品，整體僅落後 Qwen3.5-397B。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>DR Tulu 2 以文件自動生成練習題、評分規則與模擬搜尋環境，讓研究代理人不必在訓練時反覆呼叫昂貴的即時搜尋 API。報導指出，4B 參數模型在 Ai2 比較的 10 項研究測試中，有 9 項勝過其他開放研究代理人。</dd>
+      <dt>能做什麼</dt><dd>可用來建立企業內部文件、財務申報或論文資料的研究代理人，讓代理人搜尋自有資料並撰寫附有根據的答案或報告。</dd>
+      <dt>能否試用</dt><dd>DR Tulu 2 已在 Hugging Face 以 Apache 2.0 授權釋出；Ai2 也表示已公開程式碼、訓練環境與技術報告。 <a href="https://huggingface.co/allenai/DR-Tulu2-4B" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>模型卡建議研究任務使用具 24GB VRAM 的 GPU。搜尋能力是其主要表現來源，且模擬訓練的優勢來自報導所述的特定基準測試，不能據此保證所有真實網頁任務都同樣有效。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/07/netflix-glownet-announced/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/12/07105925/How-Netflix-Turns-Low-Fidelity-Media-into-Production-Grade-HDR-with-GlowNet.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Netflix 公開 GlowNet 影像修復技術，將壓縮 8-bit 影片升至 4K HDR</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Netflix 公開 GlowNet，目標是把低畫質、經壓縮的 8-bit 影片修復成專業級 16-bit 4K HDR 素材。現有資訊未提供模型架構或量化評測數字，但展示了 AI 影片修復與升級的技術方向。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>GlowNet 專為影視後製設計，整合去除壓縮瑕疵、補足場景光色資訊與擴展 HDR 色域等處理，將壓縮 8-bit 影片轉為無壓縮 16-bit 4K HDR 素材，並著重保留電影感。</dd>
+      <dt>能做什麼</dt><dd>可用於修復低畫質舊素材，讓影像更適合後續調色與視覺特效工作流程，並以 ACES2065-1 色彩空間輸出。</dd>
+      <dt>能否試用</dt><dd>目前只在部分製作案中試行，Netflix 表示未來會透過自家的 Media Production Suite 擴大提供；原文未提及公開程式碼、模型權重或 API。</dd>
+      <dt>限制</dt><dd>目前仍屬有限試行，且盲測結果來自 Netflix 所述的專業調色師評估；是否會用於重製既有串流片庫，原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181051" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1207-jasmine-ai-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Anthropic 與 OpenAI 稱 AI 模型找出密碼學數學弱點</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 與 OpenAI 表示，兩家公司各自使用尚未發布的 AI 模型，發現部分現行密碼學技術存在數學弱點。兩家公司稱問題不影響後量子密碼學標準，且目前不構成對公眾的立即威脅；聲明未公開弱點細節。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Anthropic 與 OpenAI 表示，未發布的 AI 模型各自找出現行部分密碼學技術底層數學原理的弱點；報導未提供具體演算法、方法或弱點細節。</dd>
+      <dt>能做什麼</dt><dd>這項發現提醒使用相關密碼學技術的系統營運者加速規劃遷移至後量子密碼學，尤其是難以更新的韌體簽章與硬體信任根。</dd>
+      <dt>能否試用</dt><dd>研究成果與存取方式受到限制，兩家公司不會公開研究方法及發現弱點的確切時程；原文未提及可供外部試用的模型或工具。</dd>
+      <dt>限制</dt><dd>原文表示未影響後量子密碼學標準，也未對公眾構成立即威脅；實際弱點與可行攻擊細節未公開，無法由報導判斷影響範圍。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/ai-models-may-be-building-platos-vision-of-one-shared-factual-world/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/platos_key.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Stanford 研究跨模型移轉內部訊號，讓模型取用彼此儲存的知識</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Stanford 研究團隊在 8 個模型家族、共 12 個語言模型間移轉內部訊號，過程無須重新訓練模型。研究指出，簡單的數學轉換就能讓一個模型使用另一個模型的查詢鍵，甚至取回原本儲存的事實。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Stanford 研究者在不重新訓練模型的情況下，將一個語言模型的特定內部訊號移轉給另一個模型，探索模型能否取用彼此的內部表徵。</dd>
+      <dt>能做什麼</dt><dd>若研究方向成熟，可能讓不同模型分享知識或協助彼此回想資訊；目前報導描述的是基礎研究，尚未指出可直接部署的工程情境。</dd>
+      <dt>能否試用</dt><dd>原文未提及程式碼、模型權重、API 或展示的釋出資訊。</dd>
+      <dt>限制</dt><dd>目前仍屬基礎研究；原文僅說明測試涵蓋 8 個模型家族、12 個模型，未提供方法細節或可用性資訊。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.inside.com.tw/article/43109-anthropic-building-always-on-agents-guide-inbox-timers-memory-permissions-outbox" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 18">
+  <span class="fallback">INSIDE</span>
+  <img src="https://bucket-image.inkmaginecms.com/version/social/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/8856f9d3-1f98-4b57-ac2e-65d9c7edf684.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Anthropic 拆解全天候 AI 代理架構：事件收件匣、計時器、記憶、權限與寄件匣</h3>
+    </a>
+    <div class="source">INSIDE</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 說明打造全天候運作 AI 代理的架構，將系統拆成事件收件匣、計時器、記憶、權限和寄件匣五個元件。開發者可自行建置，也可採用 Claude Managed Agents；這份拆解提供了處理長時間運作與權限控管的實作框架。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>這份指南把全天候代理人的設計拆成事件收件匣、計時器、記憶、權限與寄件匣，並說明如何讓代理人在事件觸發後執行、保存狀態，再回到休眠。</dd>
+      <dt>能做什麼</dt><dd>可用於建置會跨多次對話工作的背景代理人，例如接收 webhook 或排程事件、自動追蹤任務進度，並在需要使用者決策時暫停等待。</dd>
+      <dt>能否試用</dt><dd>文章提供自行以 Messages API 或 Agent SDK 建置的路線，也提及測試版 Claude Managed Agents；其中託管記憶等元件可用，但部分收件匣與計時器仍需自行建置。</dd>
+      <dt>限制</dt><dd>自建需要工程投入；代理人長時間持有存取權限，需設計憑證隔離、核准與風險控管。上下文壓縮或重開對話會失去細節，必須將重要資訊寫回持久記憶。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/07/anthropics-ai-coding-boom-pushed-it-to-replace-git/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/01/08092622/shutterstock_2604165131.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Anthropic 以 7 人、5 個月打造內部版本控制系統 Scion</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 正將內部版本控制流程轉移至自研系統 Scion，團隊共 7 人、花約 5 個月完成。公司表示，AI 輔助開發提高程式碼合併量，促使工程流程也需要調整；候選資料未提供 Scion 的架構細節。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Anthropic 因內部程式碼合併量快速增加，以自製版本控制系統 Scion 取代主力 monorepo 使用約 20 年的 Git，並在轉換期間同步建立相關工具。</dd>
+      <dt>能做什麼</dt><dd>對每日合併量極高、現有 Git 工作流程難以負荷的超大型程式碼儲存庫而言，這類內部版本控制系統可作為流程改造的參考案例。</dd>
+      <dt>能否試用</dt><dd>Scion 是 Anthropic 內部系統；原文未提及公開程式碼、產品或對外試用方式。</dd>
+      <dt>限制</dt><dd>報導只提供 Anthropic 內部的合併量與開發時程，未提供 Scion 的效能評測、適用規模或外部團隊採用資訊。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/07/intel-launches-arc-pro-b65-super-with-32-gb-for-workstation-ai/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/12/07101133/Intel-Launches-New-Intel-Arc-Pro-B65-Super-Workstation-Graphics-Card-for-Professional-and-AI-Workloads.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Intel 推出 32GB Arc Pro B65 Super，鎖定本機 AI 工作負載</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Intel 推出 Arc Pro B65 Super，配備 32GB 記憶體，主打本機 AI 運算。候選資料未列出完整硬體規格、效能測試或價格，因此目前可確認的重點是其本機部署定位與記憶體容量。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Arc Pro B65 Super 延續既有 B65 架構，將最高 GPU 時脈提高約 14.6%，並維持 32GB VRAM，定位為工作站與本機 AI 推論用卡。</dd>
+      <dt>能做什麼</dt><dd>可評估用於需要大量 VRAM 的本機模型推論或工作站負載，讓較大的模型較容易留在顯示記憶體中運算。</dd>
+      <dt>能否試用</dt><dd>已透過 Intel 板卡合作夥伴上市；原文未提及程式碼、模型權重或 API。</dd>
+      <dt>限制</dt><dd>總板卡功耗提高至 260W；實際售價尚未公布，由合作夥伴自行決定。原文未提供效能基準測試結果。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://technews.tw/2026/12/07/google-launches-pillowfort/" target="_blank" rel="noopener">
+    <b>Google Labs 推出 Pillowfort，支援圈選遊戲畫面後修改</b>
+    <span class="source">科技新報</span>
+    <span class="text">Google Labs 推出實驗性網頁工具 Pillowfort，讓使用者暫停遊戲後直接圈選畫面內容進行修改。</span>
+  </a></li>
+  
+  <li><a href="https://simonwillison.net/2026/Dec/6/datasette-apps/" target="_blank" rel="noopener">
+    <b>Datasette Apps 讓 HTML／JavaScript 應用在沙盒中查詢資料庫</b>
+    <span class="source">Simon Willison</span>
+    <span class="text">Datasette Apps 可在沙盒中執行自訂 HTML／JavaScript，並受控查詢已連接的資料庫。</span>
+  </a></li>
+  
+  <li><a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" target="_blank" rel="noopener">
+    <b>Pangram 執行長提醒 AI 偵測器不可靠，混合式寫作測試僅 65% 判對</b>
+    <span class="source">TechCrunch</span>
+    <span class="text">Pangram 自家測試顯示，AI 偵測器在混合人類與 AI 寫作內容上的分類正確率只有 65%，執行長也提醒不應將工具視為萬無一失。</span>
+  </a></li>
+  
+  <li><a href="https://infosecu.technews.tw/2026/12/07/how-perplexity-fought-off-an-ai-agent-attack-with-a-defensive-swarm/" target="_blank" rel="noopener">
+    <b>Perplexity 稱以數百個防禦代理應對持續兩週的攻擊</b>
+    <span class="source">科技新報</span>
+    <span class="text">Perplexity 執行長表示，公司曾面對持續兩週的代理攻擊，並派出數百個防禦代理應對。</span>
+  </a></li>
+  
+  <li><a href="https://www.qbitai.com/2026/12/515599.html" target="_blank" rel="noopener">
+    <b>微軟亞洲研究院推出開源 Agent 框架，主打以 Bash 執行工作流程</b>
+    <span class="source">量子位</span>
+    <span class="text">報導稱，微軟亞洲研究院推出的開源 Agent 框架以 Bash 為核心，並宣稱在測試中勝過三家模型公司的官方 Harness；候選資料未提供測試細節。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/" target="_blank" rel="noopener">
+    <b>Clay 暫不頒發黎曼猜想證明獎金，要求數學界理解並接受證明</b>
+    <span class="source">The Decoder</span>
+    <span class="text">Clay 數學研究所稱 Anthropic 研究員 Levent Alpöge 提出的形式化證明具歷史意義，但在數學家理解並接受證明前，暫不頒發 100 萬美元獎金。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-06.html">← 2026-12-06</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
