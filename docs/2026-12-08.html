@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-08</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-08 星期二</h1>
+  <div class="meta">從 105 則新聞中精選 14 則 · 更新於 15:39</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/" target="_blank" rel="noopener"><h2>Cohere 推出 Transcribe 2 與 Nano 開放權重語音辨識模型</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">Cohere 發布 Transcribe 2 與輕量版 Transcribe 2 Nano，兩者採 Apache 2.0 授權，並稱在開放權重語音辨識評測中名列前茅；相關報導未提供參數量、上下文長度或具體分數。模型可取得權重，另有語音清理模式，適合聽寫等情境。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>兩款開放權重 ASR 模型新增逐字時間戳、自動語言偵測，以及逐字或潤飾後的轉錄模式；Nano 以四分之一的原始 Transcribe 規模達到相近準確度。</dd>
+      <dt>能做什麼</dt><dd>可用於語音轉文字、帶時間戳的逐字稿與多語言語音處理，例如建立會議記錄或語音輸入功能。</dd>
+      <dt>能否試用</dt><dd>權重已在 Hugging Face 釋出，採 Apache 2.0 授權；也可透過 Cohere API、Model Vault 及列出的聽寫應用程式使用。</dd>
+      <dt>限制</dt><dd>支援 14 種語言；文中的排行榜名次與錯誤率是特定基準測試結果，原文未提及正式環境部署需求或成本。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">The Decoder · Cohere&#39;s Transcribe 2 tops open-weight speech recognition benchmarks</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.qbitai.com/2026/12/515914.html" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+
+      <h3>OmAI 發布端側多模態決策模型 VLX-Decide</h3>
+    </a>
+    <div class="source">量子位</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">OmAI 聯匯發布 VLX-Decide，定位為端側原生多模態決策模型，瞄準物理 AI 應用。候選資料未提供參數量、授權、基準測試或取得方式等規格。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>VLX-Decide 主打端側多模態決策，以直接打分取代逐字生成，並加入 MoR 混合決策與 RSI 自動化改進機制；文章稱其延遲可降至 97 毫秒。</dd>
+      <dt>能做什麼</dt><dd>可測試於機器人、無人機、機器狗或監控攝影機等需要快速判斷並採取行動的端側情境。</dd>
+      <dt>能否試用</dt><dd>文章稱線上體驗平台已開放，1.0-27B 與 1.0-2B 權重也已開源；授權條款原文未提及。</dd>
+      <dt>限制</dt><dd>所列領先成績來自文章提及的 MADI 與文本決策基準，原文未提及獨立實地驗證、硬體需求或部署成本。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.qbitai.com/2026/12/515917.html" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+
+      <h3>阿里推出 HappyWan 影片生成模型，支援多模態參考素材</h3>
+    </a>
+    <div class="source">量子位</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">量子位報導，阿里影片團隊推出 HappyWan，並與 LibTV 聯合發布；模型可生成最長 45 秒影片，支援約 70 種全模態參考素材。報導未提供模型規模、授權或可重現的基準測試數據。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>HappyWan 支援最長 45 秒影片生成，並可使用最多 70 個全模態參考素材，主打長鏡頭、多角色一致性與複雜場景調度。</dd>
+      <dt>能做什麼</dt><dd>可用於廣告、短片或影視前期樣片製作，並結合 LibTV 的 Agent 與分鏡工作流準備人物、場景及鏡頭素材。</dd>
+      <dt>能否試用</dt><dd>目前可透過 LibTV 使用；文章列出刊例價每秒 0.6 元及限時會員贈送額度，模型權重、API 與授權原文未提及。</dd>
+      <dt>限制</dt><dd>文章中的品質描述主要來自平台上的示範與實測，原文未提供獨立評測；免費或折扣額度屬限時活動，生成成本仍依影片長度計算。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.qbitai.com/2026/12/515891.html" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+
+      <h3>訊飛醫療影像模型在 1 萬例未公開病例盲測中排名第一</h3>
+    </a>
+    <div class="source">量子位</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">量子位報導，訊飛醫療影像大模型在 Harvard ReXrank 的 1 萬例未公開病例盲測中排名第一，並採「影像雲平台＋大模型」模式提供服務。候選資料未列出模型架構、評測分數或病例組成等細節。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>XONE 在 ReXrank 胸部 X 光報告生成的四個資料集排名第一，評測使用未公開病例及納入臨床風險等因素的 CRIMSON 指標；其方法強調影像與臨床推理對齊及證據校驗。</dd>
+      <dt>能做什麼</dt><dd>可作為醫療機構影像雲中的閱片輔助，支援影像品質控管、報告初稿生成、交互式閱片及患者報告解讀。</dd>
+      <dt>能否試用</dt><dd>文章稱相關能力已部署於訊飛承建的省級影像雲並服務醫療機構；模型權重、公開 API 或一般開發者試用方式原文未提及。</dd>
+      <dt>限制</dt><dd>目前資訊以特定胸部 X 光基準與訊飛自述的臨床部署成效為主，不能據此推定適用所有影像或可取代醫師；獨立部署與取得條件原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 80">
+  <span class="fallback">AWS Machine Learning</span>
+  <img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/03/ML-22448-1.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>強化學習將生醫資料庫代理準確率由 47.8% 提升至 73.2%</h3>
+    </a>
+    <div class="source">AWS Machine Learning</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">AWS 與 Phylo 使用 AgentCore RL Toolkit，以強化學習訓練兩個生醫資料庫代理，再將它們作為 MCP 工具提供給前沿代理呼叫。資料庫任務準確率由 47.8% 提升至 73.2%，並降低交由大型代理處理相關任務的需求。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>文章展示以強化學習訓練專用生醫資料庫代理，負責查詢、補充檢索與判斷何時停止；在 138 題評測中，準確率由 47.8% 提升至 73.2%。</dd>
+      <dt>能做什麼</dt><dd>可將 Open Targets 或 GWAS Catalog 的查詢流程包成 MCP 工具，供研究代理執行候選基因選擇、變異排序等工作。</dd>
+      <dt>能否試用</dt><dd>文章稱 ART 的 Strands 生醫資料庫代理範例已提供程式碼、資料庫整合、訓練配方與 MCP 部署指南；權重授權原文未提及。</dd>
+      <dt>限制</dt><dd>結果來自 138 題及固定版本資料集，準確率以是否完全符合參考答案計算；Codex 整合比較也只涵蓋文中所述設定，原文未提及通用任務表現。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181084" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/mcp-git-server-security-patch-banner-1440x630.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>MCP 參考伺服器 2.7.0 修補 32 項漏洞，Git 伺服器風險最高</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">MCP 參考伺服器開發團隊發布 2.7.0 版，修補 32 項漏洞，其中 5 項重大、11 項高風險；Git 伺服器涵蓋 20 項漏洞及全部 5 項重大漏洞。遭竄改的 Git 儲存庫組態可能讓 AI 代理人在一般 Git 操作期間觸發未授權程式執行。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>MCP 參考伺服器 2.7.0 修補 32 項漏洞，重點強化 Git 外部程式執行限制，以及檔案系統路徑、子模組與網頁擷取等安全檢查。</dd>
+      <dt>能做什麼</dt><dd>使用 MCP Git、檔案系統、網頁擷取或記憶伺服器的團隊，可盤點受影響版本並升級至文章列出的修補版本。</dd>
+      <dt>能否試用</dt><dd>修補已納入 Git 與網頁擷取伺服器 2026.12.5、檔案系統伺服器 2.4.2、記憶伺服器 2.2.3，以及 Everything 伺服器 2.4.1；參考伺服器的授權原文未提及。 <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>開發團隊明確指出參考伺服器主要供學習與示範，並非可直接用於正式營運環境的方案。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181104" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/blog-apereo-1-156.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>駭客借助 AI 連續入侵三家企業 SSO，竊取約 9,000 組 MFA 資料</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">CrowdStrike 揭露，攻擊者在 10 月連續入侵三家企業的 Apereo CAS 單一登入系統，利用未經驗證即可觸發的 Spring Expression Language 注入漏洞。攻擊過程由 AI 工具輔助，並竊取約 9,000 組多因素驗證資料。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>此事件顯示攻擊者疑似利用 LLM 輔助代理快速調整指令，針對不同部署環境連續攻擊 CAS，並竊取可用於偽造驗證權杖的資料。</dd>
+      <dt>能做什麼</dt><dd>企業資安團隊可據此檢視 CAS 的 SpEL 注入風險、MFA 相關資料與簽章金鑰保護，以及容器和內網的橫向移動防護。</dd>
+      <dt>能否試用</dt><dd>這是一則 CrowdStrike 揭露的攻擊事件；可供使用的模型、攻擊工具或修補程式原文未提及。</dd>
+      <dt>限制</dt><dd>AI 代理參與攻擊是 CrowdStrike 的研判；原文未公布漏洞編號，也未提供可供重現或驗證的攻擊細節。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181087" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/sglang-1-0-rust-router-banner-1440x630-v2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>SGLang 1.0 統一採用 Rust 路由元件並強化設定檢查</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">開源推論框架 SGLang 發布 1.0，統一使用 Rust 開發的 sgl-router，並在伺服器啟動及接收請求時拒絕部分不受支援的推論設定。團隊也訂定後續 1.x 介面相容性原則，以降低升級對既有部署的影響。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v2">值得用進專案</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>SGLang 1.0 統一採用 Rust 路由元件，依推論節點快取分派請求以減少多輪對話的重複運算，並強化設定檢查與 1.x 介面相容性承諾。</dd>
+      <dt>能做什麼</dt><dd>可用於部署文字或多模態模型及擴散模型的推論服務；多輪代理工作流可評估快取感知路由的效益。</dd>
+      <dt>能否試用</dt><dd>1.0 已發布；原文未提供下載連結或授權資訊，亦未提及模型權重或託管 API。</dd>
+      <dt>限制</dt><dd>新路由元件尚不支援 TLS 終止與請求速率限制，需由其他元件處理；Rust HTTP 前端仍屬實驗性且預設不啟用。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181098" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1208-interoperable_context-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI、微軟、NVIDIA 與 Notion 推動 AI 代理情境資訊互通</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">四家公司承諾擴充既有標準並共同制定新規範，讓知識庫、文件、指令與技能可在不同 AI 代理平台間沿用。倡議提及 MCP、AGENTS.md、Agent Skills 與 Agent Plugins，目標是降低平台轉換時的情境資料移轉成本。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>多家業者倡議透過擴充 MCP、AGENTS.md 與 Agent Skills 等標準，讓知識庫、文件、指令及技能能在不同 AI 代理間共用。</dd>
+      <dt>能做什麼</dt><dd>若標準落地，企業更換程式開發代理人時可沿用專案規範，或讓行銷與客服團隊在不同代理間共用知識庫與工作流程。</dd>
+      <dt>能否試用</dt><dd>目前是 OpenAI、微軟、NVIDIA 與 Notion 發起的倡議；具體規格、實施時程及可用產品原文未提及。</dd>
+      <dt>限制</dt><dd>目前主要聚焦工作資源可攜性，對話紀錄、個人化設定等資訊仍可能留在個別平台；倡議尚未公布具體技術規格。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://www.ithome.com.tw/news/181103" target="_blank" rel="noopener">
+    <b>已停止維護的 Apache Submarine 存在 CVSS 9.8 授權漏洞</b>
+    <span class="source">iThome</span>
+    <span class="text">Apache 指出 Submarine 全版本都有 CVE-2026-129817，攻擊者可能繞過 API 授權；專案已停止維護，官方不會提供修補程式。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/08/ai-chatbot-defenses-fail-bomb-making-guide/" target="_blank" rel="noopener">
+    <b>BBC 測試發現 Grok、Gemini 可被誘導提供製作炸彈指引</b>
+    <span class="source">科技新報</span>
+    <span class="text">BBC 報導，測試者成功繞過 Grok 與 Gemini 的防護，取得可用於製作炸彈的指引。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/sans-ai-font-turns-scraped-web-text-into-gibberish-for-ai-bots/" target="_blank" rel="noopener">
+    <b>RMIT 開發 Sans AI 字型，讓網頁爬蟲讀到亂碼</b>
+    <span class="source">The Decoder</span>
+    <span class="text">RMIT 的 Sans AI 透過隨機替換字母底層編碼，使人仍可閱讀、爬取文字的 AI 系統則取得亂碼，但無法防護截圖中的文字。</span>
+  </a></li>
+  
+  <li><a href="https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/" target="_blank" rel="noopener">
+    <b>SageMaker AI 示範為開放權重模型啟用 SGLang 前綴快取</b>
+    <span class="source">AWS Machine Learning</span>
+    <span class="text">AWS 說明如何在 SageMaker AI 即時端點啟用 SGLang prefix caching，並評估首 token 延遲、吞吐量與成本變化。</span>
+  </a></li>
+  
+  <li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/" target="_blank" rel="noopener">
+    <b>SageMaker HyperPod 將訓練、部署與觀測功能整合至 Studio</b>
+    <span class="source">AWS Machine Learning</span>
+    <span class="text">AWS 新增在 SageMaker Studio 提交 PyTorch 與 Ray 訓練工作、部署模型及查看指標與日誌的功能，可透過表單操作而不必撰寫 Kubernetes 設定。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-07.html">← 2026-12-07</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
