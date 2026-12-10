@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-10</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-10 星期四</h1>
+  <div class="meta">從 131 則新聞中精選 15 則 · 更新於 18:22</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.marktechpost.com/2026/12/09/google-gemini-4-live-and-live-translate-release/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8922-9-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.marktechpost.com/2026/12/09/google-gemini-4-live-and-live-translate-release/" target="_blank" rel="noopener"><h2>Google 推出 Gemini 4 Live 即時語音模型，首段音訊延遲 0.39 秒</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google DeepMind 發布 Gemini 4 Live 即時語音模型，首段音訊延遲為 0.39 秒，並推出支援 70 多種語言的 Live Translate。兩者透過 Gemini Live API 提供，價格維持不變；候選資料未列出模型參數量與上下文長度。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>把音訊、影像、影片與文字輸入整合在單一即時串流模型，首段音訊延遲據稱降至 0.39 秒；另有支援 70 多種語言的語音即時翻譯版本。</dd>
+      <dt>能做什麼</dt><dd>可用於語音助理、即時視訊互動或跨語言語音翻譯，例如讓瀏覽器或智慧眼鏡中的助理邊看畫面邊回話。</dd>
+      <dt>能否試用</dt><dd>已透過 Gemini Live API 提供，相關連結有範例程式；模型為專有閉源，僅能使用 Google 雲端服務。 <a href="https://github.com/google-gemini/gemini-live-api-examples" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>依賴 Google 雲端與 WebSocket；Artificial Analysis 的 τ-Voice 分數為 75.0%，低於 Google 自報的 79.6%，且模型仍為專有 API。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">MarkTechPost · Google Releases Gemini 4 Live and Live Translate With 0.39s Voice Latency</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/09/cohere-transcribe-2-0-open-speech-recognition-model/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8231-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Cohere 發布 Transcribe 2.0 開放權重語音模型，另推 450M Nano 版</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Cohere Transcribe 2.0 是 20 億參數的開放權重語音辨識模型，採 Apache 2.0 授權，支援 14 種語言與逐字時間戳。另有 4.5 億參數的 Nano 版，瞄準消費級裝置；候選資料稱其在單張 H100 上可達即時速度的 8,120 倍。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>在開放權重語音辨識模型中加入內建逐字時間戳與自動語言偵測，並提供 2B 與 450M 兩種尺寸；原文稱其在噪音語音辨識及非語音片段幻覺抑制上表現突出。</dd>
+      <dt>能做什麼</dt><dd>可用於批次轉錄、會議紀錄、聽寫與裝置端語音輸入；Nano 版可供資源較有限的部署情境評估。</dd>
+      <dt>能否試用</dt><dd>模型權重已在 Hugging Face 釋出，採 Apache 2.0；另有展示頁、Cohere API（含免費但限速的試用金鑰）及 vLLM 部署方式。 <a href="https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>支援 14 種語言，但目前沒有說話者分離、原生串流或自訂詞彙；多項比較結果由 Cohere 評測，且高吞吐數據是在指定 GPU 與推論設定下測得。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/09/meta-muse-ember-1-1-release/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8231-1024x768.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Meta 推出 Muse Ember 1.1，小型代理子任務模型每百萬輸入 token 0.07 美元</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Meta 發布 Muse 系列最小模型 Muse Ember 1.1，主打代理工作流程中的子任務，Artificial Analysis Intelligence Index 得分為 41。輸入價格為每百萬 token 0.07 美元，並取消長提示詞附加費；候選資料未提供參數量與上下文長度。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>將模型定位為大型代理的子代理，處理重複的工具呼叫、程式任務與資料擷取；相較 1.0，Meta 稱代理、程式與多模態測試分數提高，輸入 token 定價降低 30%。</dd>
+      <dt>能做什麼</dt><dd>適合在高呼叫量工作流程中分擔子任務，例如由較大型模型規劃，再交由 Ember 執行長文件解析、路由或程式修改。</dd>
+      <dt>能否試用</dt><dd>可透過 Meta Model API 與 Muse Code 使用；模型權重未公開，僅提供託管 API。</dd>
+      <dt>限制</dt><dd>多項基準來自 Meta 自行公布；Artificial Analysis 測得 AA-Omniscience 非幻覺率為 75.83%，且 FrontierCode 表現落後 Claude Haiku 5.5。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181198" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1210-vega_niantic_spatial-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Niantic Spatial 推出 Vega 空間智慧模型，城市級 3D 重建快逾 500 倍</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Niantic Spatial 發布面向實體 AI 的 Vega 基礎模型，整合 3D 空間重建與視覺定位能力，鎖定工業巡檢、機器人導航及訓練等用途。公司表示，一般場域重建速度平均提升 15 倍，城市級重建則提升逾 500 倍。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>以單一基礎模型處理 EEG、MEG、iEEG、fMRI 與 fNIRS 五種腦部記錄，並在不同記錄方式間共用表徵；研究稱其在擴充後的 NeuralBench 各記錄方式均排名第一。</dd>
+      <dt>能做什麼</dt><dd>可供神經科學研究者評估腦訊號解碼、睡眠分期或癲癇事件偵測等研究用途；原文也提及可用於腦活動與影像配對研究。</dd>
+      <dt>能否試用</dt><dd>程式碼與 NeuralBench 以 MIT 授權釋出；Hugging Face 目前僅提供四個較小模型權重，採非商業授權，308M 參數完整模型預計之後釋出。</dd>
+      <dt>限制</dt><dd>目前完整基準模型權重尚未提供；臨床測試為回溯性研究，且作者明確指出模型不適合診斷，對人格及部分疾病辨識也表現不佳。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/meta-brings-the-foundation-model-approach-behind-modern-ai-to-brain-research/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2025/02/meta-brain-decoding.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Meta FAIR 發布通用腦部模型，整合五種神經訊號記錄方式</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Meta FAIR 的 Universal Brain Model 將五種原本分開處理的腦部記錄方式整合為單一基礎模型，訓練資料共 113,100 小時。Meta 表示，模型表現勝過專用系統，並展現跨不同記錄方式的泛化能力。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>以 GPU 直接讀寫 NVMe SSD 的 KV cache，讓稀疏注意力模型在不使用主機 DRAM 作為中間層的情況下擴展快取容量，並用經訓練的兩層前瞻選取來隱藏 SSD 延遲。</dd>
+      <dt>能做什麼</dt><dd>可評估用於長上下文、多輪代理服務，尤其是 KV cache 容量超過 GPU HBM、但仍需維持吞吐量的推論叢集。</dd>
+      <dt>能否試用</dt><dd>I/O 引擎程式碼已在 GitHub 以 MIT 授權釋出；原文指出釋出內容是引擎，不是可直接套用的完整模型服務方案。</dd>
+      <dt>限制</dt><dd>模型必須配合重新訓練；CUDA 路徑需要 Hopper 或更新 GPU、RoCEv2 NIC、DOCA 3.4 與專用 NVMe SSD，效能數字來自 MiniMax 指定模型及工作負載測試。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-8231-2-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>MiniMax 開源 MFlashKV，以 SSD 擴充 KV cache 並達 53.8K token／秒</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">MiniMax 開源 MFlashKV，利用 GPU 驅動的 NVMe 引擎，從 SSD 提供稀疏注意力所需的 KV cache。根據 MiniMax-M4 agent traces 測試，MFlashKV 可匹配全 HBM 配置的吞吐量，最高達每秒 53,800 token。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Gemini agent 可跨裝置在雲端執行工作，並讀取 Workspace 與連接服務中的資料；Minis 則讓使用者建立有特定職責與界線的專用代理人。</dd>
+      <dt>能做什麼</dt><dd>可用於從郵件、文件與行事曆整理待辦，或在 Google Chat、Docs 中由團隊專用 Mini 協助草擬清單與修改文字。</dd>
+      <dt>能否試用</dt><dd>Gemini agent 正分階段全球推出；團隊 Minis 先以預覽版推出，個人 Minis 與更多協作功能預計之後開放。</dd>
+      <dt>限制</dt><dd>Minis 目前仍是預覽版，個人版本及跨 Chat、Docs、電子郵件的團隊協作功能尚未全面推出；原文未提及價格與授權。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 85">
+  <span class="fallback">The Verge</span>
+  <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&amp;strip=all&amp;crop=0,0,100,100" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Google 全球推出 Gemini Workspace Agent，並開放自訂 Minis 代理人</h3>
+    </a>
+    <div class="source">The Verge</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google 開始全球推出可在 Workspace 及 Slack 等連接服務中執行工作的 Gemini Agent，讓代理人能跨工具處理任務。企業也可建立面向個人或團隊的 Minis 專用代理人；候選資料未提供模型規格與價格。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v2">值得用進專案</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>NemesIIS 是 IIS 與 ASP.NET Framework 平台層的邏輯型 RCE 漏洞，可由單一 HTTP 請求觸發，不必依賴記憶體破壞或特定代管應用程式。</dd>
+      <dt>能做什麼</dt><dd>維運 Windows Server 2012 至 2025 的團隊應盤點啟用 IIS 並搭配 ASP.NET Framework 的伺服器，依微軟本月例行更新完成修補。</dd>
+      <dt>能否試用</dt><dd>微軟已在本月 Patch Tuesday 修補，漏洞登記為 CVE-2026-142748；相關連結未提供可選的試用或修補網址。</dd>
+      <dt>限制</dt><dd>原文指出受影響範圍為執行 IIS 並搭配 ASP.NET Framework 的 Windows Server；其他利用條件或修補部署細節原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181175" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/_bdxctmqjl1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>IIS 遭揭露 CVSS 9.8 遠端程式碼執行漏洞 NemesIIS</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Searchlight Cyber 揭露影響 Microsoft IIS 與 ASP.NET Framework 的 NemesIIS 遠端程式碼執行漏洞，CVSS 評分為 9.8。候選資料指出，Windows Server 2012 至 2025 的 IIS 使用者都需留意；另有報導稱此漏洞已遭積極利用。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>研究展示一個透過工程模擬反覆改善設計的內部模型，且增加推理時間後，測試平均分數由 0.26 升至 0.52。</dd>
+      <dt>能做什麼</dt><dd>研究方向可用於流體與結構力學、車輛減阻、自行車車架受力設計，以及機器人手部操作等模擬優化任務。</dd>
+      <dt>能否試用</dt><dd>這是 OpenAI 內部模型，原文未提及對外釋出模型、程式碼或 API。</dd>
+      <dt>限制</dt><dd>成果只在 OpenAI 描述的測試任務中呈現；公司未說明 Astra 是否接受過相近任務訓練，因此模型差距有多少來自專門訓練並不清楚。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/openai-says-its-internal-models-compute-driven-jump-unlocks-exciting-frontier-capabilities/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/gpt_aisi.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI 內部模型在工程設計模擬中，增加推理時間後得分翻倍</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<p class="summary">OpenAI 訓練內部模型，在流體力學、結構力學與機器人等模擬環境中自主最佳化工程設計。面對未見過的任務，增加推理時間後平均得分由 0.26 升至 0.52；候選資料未提供模型名稱或可用方式。</p>
+
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://www.ithome.com.tw/news/181193" target="_blank" rel="noopener">
+    <b>OpenAI 估算 ChatGPT 單次請求平均耗電 2.9 Wh、耗水 0.97 毫升</b>
+    <span class="source">iThome</span>
+    <span class="text">OpenAI 根據 ChatGPT 與 Codex 請求及資料中心營運資料，估算單次請求平均耗電 2.9 Wh、直接耗水 0.97 毫升。</span>
+  </a></li>
+  
+  <li><a href="https://www.ithome.com.tw/news/181173" target="_blank" rel="noopener">
+    <b>OpenRouter 報告：代理人占平台近八成 token 用量，開放權重模型占比升至 78%</b>
+    <span class="source">iThome</span>
+    <span class="text">OpenRouter 統計指出，2026 年 11 月代理人占平台 token 用量 79%，開放權重模型的單週用量占比則升至 78%。</span>
+  </a></li>
+  
+  <li><a href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank" rel="noopener">
+    <b>OpenAI 與 Moonshot 擴大 ChatGPT 暴力風險對話干預</b>
+    <span class="source">OpenAI</span>
+    <span class="text">ChatGPT 將對持續且令人擔憂的暴力對話加入對話內警示、結束對話及暫停帳號等干預措施。</span>
+  </a></li>
+  
+  <li><a href="https://claude.com/resources/articles/explore-artifacts" target="_blank" rel="noopener">
+    <b>Anthropic 推出 Claude Explore，供團隊瀏覽與重用 Artifacts</b>
+    <span class="source">Hacker News</span>
+    <span class="text">Claude 新增 Explore 頁面，讓使用者尋找同事建立的 Artifacts，並瀏覽精選的公開作品。</span>
+  </a></li>
+  
+  <li><a href="https://openai.com/index/mazda-openai-automotive-design-astra" target="_blank" rel="noopener">
+    <b>Mazda 與 OpenAI 探索以 AI 模擬輔助汽車設計</b>
+    <span class="source">OpenAI</span>
+    <span class="text">Mazda 與 OpenAI 探索用 AI 代理進行設計研究，透過模擬測試碰撞零件與空氣力學表現。</span>
+  </a></li>
+  
+  <li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">
+    <b>Google AI Ultra 訂閱方案開放在多款第三方程式開發代理中使用 Gemini 4</b>
+    <span class="source">Google AI</span>
+    <span class="text">符合資格的 Google AI Ultra 訂閱者可在 Amp Code、Vercel fx、OpenCode 等程式開發代理中使用 Gemini 4。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-09.html">← 2026-12-09</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
