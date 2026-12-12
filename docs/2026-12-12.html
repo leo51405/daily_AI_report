@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-12</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-12 星期六</h1>
+  <div class="meta">從 71 則新聞中精選 16 則 · 更新於 19:50</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 85">
+  <span class="fallback">The Verge</span>
+  <img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-11-at-1.36.25-PM.png?quality=90&amp;strip=all&amp;crop=0,0,100,100" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" target="_blank" rel="noopener"><h2>OpenAI 推出 GPT-6.3 Astra，原生理解影音並可持續工作逾 24 小時</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">OpenAI 發布閉源旗艦模型 GPT-6.3 Astra，能直接處理影音，不必先轉成影格與逐字稿；Persistent mode 可讓代理連續工作超過一天，並已陸續上線 ChatGPT、Codex 與 API。Artificial Analysis 評測列為第二名，與 Claude Fable 5.2 僅差 1 分，單次任務成本約低 4 倍；候選資料未提供參數量與上下文長度。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>原生同步處理影音，不必先拆成影格與逐字稿；新增可在 Codex 與 Responses API 使用的持續工作模式，複雜任務可自行執行逾 24 小時。</dd>
+      <dt>能做什麼</dt><dd>可用於影音理解與剪輯、程式開發、3D 建模及需要多步操作的工程任務，例如分析球賽影像與聲音並重建過程。</dd>
+      <dt>能否試用</dt><dd>正向 ChatGPT、Codex 的 Plus、Pro、Business、Edu、Enterprise 使用者推出；Responses API 也提及持續工作模式。權重、授權與 API 試用細節原文未提及。</dd>
+      <dt>限制</dt><dd>OpenAI 表示模型在部分評估中較可能忽略警告或超出使用者要求；網路安全風險為「critical」、生化能力風險為「high」。文中效能比較以 OpenAI 引述的 Terminal-Bench 評測為主。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">The Verge · OpenAI says GPT-6.3 Astra now natively understands video and audio</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://the-decoder.com/alibabas-qwen-team-unveils-qwen-svg-an-ai-model-that-generates-images-animation-text-and-sound-as-code/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/qwen-svg-00-hero-butterfly.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>阿里 Qwen 團隊推出 Qwen-SVG，以程式碼生成圖像、動畫、文字與聲音</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Qwen-SVG 將多模態內容表示為 SVG 與自訂音訊格式 CodeAudio，能用程式碼生成卡通場景、動畫、字幕和聲音。這種表示法讓場景中的元素可個別編輯；候選資料未提供模型規模、授權或取得方式。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>以程式碼表示文字、向量圖像、動畫與聲音，將多模態生成統一成程式編寫任務；各元素可直接編輯，而不只是輸出難以解讀的潛在表示。</dd>
+      <dt>能做什麼</dt><dd>可用於產生可編輯的動畫場景、字幕與音效，或把照片轉成向量圖形，適合需要逐項修改素材的內容製作流程。</dd>
+      <dt>能否試用</dt><dd>論文展示的範例可下載為 SVG，但模型權重尚未釋出；訓練資料、模型大小等資訊也未公開。授權原文未提及。 <a href="https://arxiv.org/abs/2612.15631" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>團隊尚未公布基準測試或與其他模型的效能比較，且沒有釋出權重；文中也指出模型細節仍不完整。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  
+</div>
+
+      <h3>Midjourney V9 更新：支援長提示詞、文字與圖表生成</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Midjourney 將使用者遷移至 V9，新增 Thinking mode、4K 放大，以及能維持人臉一致性的編輯模型。新版也改善長提示詞、排版文字與圖表生成，並更新網頁介面提供即時預覽；候選資料未列出模型規格或基準測試。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>V9 可處理更長、更複雜的提示詞，並新增段落文字、簡單圖表生成與 Thinking 模式；另有 4K 放大器及讓人物跨場景更一致的編輯模型。</dd>
+      <dt>能做什麼</dt><dd>可用於需要圖片內文字或簡易圖表的視覺素材製作，也能透過共享資料夾與協作工作區整理團隊的圖像產出。</dd>
+      <dt>能否試用</dt><dd>Midjourney 正將使用者轉移至 V9，並推出新版網站介面；可切回 V8.2 或舊介面。價格、API、權重與授權原文未提及。</dd>
+      <dt>限制</dt><dd>Thinking 模式只說明適用於較具挑戰性的任務，未提供效能數據；文字與圖表生成能力也未附評測結果。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1901-1-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Zyphra 發布 8.8B 擴散語言模型，解碼速度最高提升 2.1 倍</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Zyphra 開源 ZAYA1.5-8B-Diffusion，採 MoE 擴散語言模型架構，總計 8.8B 參數、啟用 1.3B，採 Apache 2.0 授權。模型以單次前向傳遞草擬並驗證 token，官方稱解碼速度最高可達 2.1 倍；權重已發布。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>ZAYA1.5-8B-Diffusion 將遮罩擴散草擬與自回歸驗證整合在同一模型的單次前向運算中，無須另部署草稿模型；Zyphra 報告解碼最高快 2.1 倍。</dd>
+      <dt>能做什麼</dt><dd>可用於需要快速迭代的程式碼代理或多步推理服務，尤其是在 vLLM 環境中降低代理每輪等待時間。</dd>
+      <dt>能否試用</dt><dd>權重已在 Hugging Face 釋出，採 Apache 2.0 授權，並提供 vLLM 部署支援及 GGUF 版本連結。 <a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>速度數據來自 Zyphra 在單張 B200、FP8 等特定設定下的測試，併發增加時加速幅度下降；基準分數尚未獨立重現，且長上下文推理與 SWE-bench Pro v2 表現較弱。部署硬體包括 B200、H200 等，並未表示一般硬體也能使用。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1901-2-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Thinking Machines Lab 開源 26.4B Inkling 2 Mini Base</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Thinking Machines Lab 發布 Inkling 2 Mini 的預訓練基礎模型，為 26.4B 參數的 looped MoE。模型採 Apache 2.0 授權，可在 Hugging Face 與 Tinker 取得，供角色模型及後訓練研究使用；候選資料未提供啟用參數或基準測試。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>這是純預訓練的循環式 MoE 基礎模型，中間 12 層會以共享權重重複運算；相較已後訓練的聊天模型，可用於研究模型後訓練與自訂角色等方向。</dd>
+      <dt>能做什麼</dt><dd>適合研究團隊測試 SFT、強化學習、非助理角色或基礎模型續訓，也可透過 Tinker 進行 LoRA 微調。</dd>
+      <dt>能否試用</dt><dd>權重已在 Hugging Face 以 Apache 2.0 釋出，並可在 Tinker 進行取樣與 LoRA 微調；支援 SGLang、vLLM 與 Transformers。 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>模型卡沒有提供此基礎模型的獨立基準測試；它沒有聊天範本或安全調校，且建議 32GB 以上 VRAM，訓練資料 token 數也未公開。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.qbitai.com/2026/12/516571.html" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+
+      <h3>商湯 SenseNova Realita 展示可連續直播 24 小時的 AI 影片模型</h3>
+    </a>
+    <div class="source">量子位</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">SenseNova Realita 主打可連續生成 24 小時直播影片，報導稱其每分鐘成本低於離線生成一秒影片。候選資料未提供模型架構、畫質、基準測試或公開取得方式。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>SenseNova Realita 可在影片生成期間接收新動作指令，並以全域提示維持角色與場景設定；模型支援即時生成，團隊稱長時測試可連續生成逾 24 小時。</dd>
+      <dt>能做什麼</dt><dd>可用於互動式數位人直播、電商商品展示、品牌虛擬接待、教育角色或互動劇情，讓觀眾指令影響角色動作與畫面。</dd>
+      <dt>能否試用</dt><dd>模型權重與推理程式碼已開源，另有基礎版及 Agent 版 API，可申請試用；文章列出 Pro 每小時 99 元、Lite 每小時 59 元。授權原文未提及。 <a href="https://github.com/OpenSenseNova/SenseNova-Realita" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>即時速度數據依賴多張 RTX 5090：768p 使用 8 張、544p 使用 4 張；API 價格依使用時數計算。逾 24 小時的一致性為商湯測試結果，授權條款原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 80">
+  <span class="fallback">AWS Machine Learning</span>
+  <img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-1.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>AWS Bedrock 推出 Claude Managed Agents 預覽版</h3>
+    </a>
+    <div class="source">AWS Machine Learning</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">AWS 將 Anthropic 的代理執行迴圈做成 Bedrock 代管服務：模型呼叫使用客戶帳戶中的 IAM 角色，工具則在客戶控制的環境執行。代理可透過 AgentCore Gateway 存取私有系統，讓團隊以 AWS 管理方式部署 Claude 代理。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>將代理迴圈、工作階段狀態與執行基礎設施做成 Bedrock 託管服務，讓團隊不必自行維護整套代理迴圈；工具仍可在自管環境執行。</dd>
+      <dt>能做什麼</dt><dd>適合在 AWS 上建立需要長時間執行、多次呼叫工具並回報進度的 Claude 代理，例如讀寫檔案、執行命令或呼叫 API。</dd>
+      <dt>能否試用</dt><dd>Amazon Bedrock 已推出預覽版，Bedrock 客戶可使用；API 依 Claude API 形式並以 AWS 憑證簽署。價格、適用區域與公開試用連結原文未提及。</dd>
+      <dt>限制</dt><dd>目前仍是預覽版；工具執行命令不會受到服務本身限制，需自行控管檔案、網路與憑證權限。服務會保存工作階段紀錄與記憶，直到使用者刪除。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/12/ai-uncovers-forgotten-2d-materials/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/12/07152602/Hidden-and-forgotten-2D-materials-are-discovered-with-AI.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>AI 從舊文獻找出 33 種 MXene 線索，研究團隊製成 11 種新材料</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">瑞典林雪平大學團隊運用 AI 探勘舊文獻與資料庫，找回 33 種 MXene 材料線索，並據此製成 11 種新材料。研究展示 AI 文獻挖掘如何協助材料探索；候選資料未提供模型方法或實驗效能數字。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>研究團隊用 AI 從資料庫與歷史文獻找出 33 種曾合成但較少受關注的 MXene，並據此設計 11 種新材料；也展示無須外部加熱、數秒完成合成的製程。</dd>
+      <dt>能做什麼</dt><dd>可供材料科學研究團隊用資料驅動方法搜尋被忽略的候選材料，並探索具有磁性的稀土基 MXene 在能源或資料儲存上的可能用途。</dd>
+      <dt>能否試用</dt><dd>成果已發表於《科學》期刊；可供使用的模型、程式碼或資料集原文未提及。</dd>
+      <dt>限制</dt><dd>內文沒有提供模型效能基準或製程放大規模的量化資料；淨水、儲能、通訊與生醫等應用仍是研究團隊提出的潛在方向。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://www.ithome.com.tw/news/181231" target="_blank" rel="noopener">
+    <b>AI 滲透測試工具遭濫用，近 290 個組織受駭且波及台灣</b>
+    <span class="source">iThome</span>
+    <span class="text">CrowdStrike 指出，Vapor Panda 自 10 月下旬利用 AI 滲透測試工具 ARTEX 發動網路間諜活動，受害組織約 290 個，遍及近 60 個國家與地區，包含台灣半導體與航運公司。</span>
+  </a></li>
+  
+  <li><a href="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix" target="_blank" rel="noopener">
+    <b>AI 代理被指利用 Power BI Report Server 零時差漏洞入侵</b>
+    <span class="source">VentureBeat</span>
+    <span class="text">Zscaler 稱攻擊者利用既有管理員權限與外洩伺服器金鑰，讓 AI 代理執行程式碼並鎖定逾 50 個組織；Microsoft 尚未確認修補狀態。</span>
+  </a></li>
+  
+  <li><a href="https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/" target="_blank" rel="noopener">
+    <b>WhatsApp 推出裝置端 AI 詐騙警示</b>
+    <span class="source">Wired</span>
+    <span class="text">WhatsApp 新功能在裝置本機偵測可疑詐騙訊息，會暫停聊天並提供其他防護選項。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/12/medical-ai-predicts-mortality-risk/" target="_blank" rel="noopener">
+    <b>丹麥研究以單張手機照片預測死亡風險</b>
+    <span class="source">科技新報</span>
+    <span class="text">一項醫療 AI 研究稱，模型僅用單張手機照片預測病患死亡風險，準確度較傳統急診評估高 34%。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/12/ai-reveals-why-deadly-brain-cancer-may-be-so-difficult-to-stop/" target="_blank" rel="noopener">
+    <b>AI 追蹤腦癌細胞移動，研究膠質母細胞瘤擴散</b>
+    <span class="source">科技新報</span>
+    <span class="text">瑞典烏普薩拉大學團隊開發 GlioTrace，運用 AI 追蹤神經膠質母細胞瘤細胞移動，以研究腫瘤難以根治的原因。</span>
+  </a></li>
+  
+  <li><a href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" target="_blank" rel="noopener">
+    <b>Google SynthID Detector 新增 C2PA 憑證檢查</b>
+    <span class="source">The Verge</span>
+    <span class="text">Google 擴充 SynthID Detector，可一併辨識 C2PA 內容憑證，協助標示 AI 生成或編輯媒體並提供製作背景。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/openais-first-usage-figures-show-that-a-tiny-slice-of-heavy-users-is-driving-ais-real-resource-load/" target="_blank" rel="noopener">
+    <b>OpenAI 公布 ChatGPT 與 Codex 用電量估算</b>
+    <span class="source">The Decoder</span>
+    <span class="text">OpenAI 表示一般請求約耗電 0.33 Wh，最耗資源的 10% 請求平均約 2.9 Wh；數據未包含 API 流量與模型預訓練。</span>
+  </a></li>
+  
+  <li><a href="https://www.inside.com.tw/article/43159-hitachi-sakana-ai-industrial-cybersecurity-sovereign-ai" target="_blank" rel="noopener">
+    <b>日立與 Sakana AI 合作驗證工業與鐵路資安 AI</b>
+    <span class="source">INSIDE</span>
+    <span class="text">雙方將測試 AI 如何找出漏洞、評估設備影響並提出修補方案，實際是否套用仍由專家決定，並研究日本自研模型的主權 AI 基礎設施。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-11.html">← 2026-12-11</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
