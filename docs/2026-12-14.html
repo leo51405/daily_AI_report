@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-14</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-14 星期一</h1>
+  <div class="meta">從 85 則新聞中精選 15 則 · 更新於 17:58</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1902-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank" rel="noopener"><h2>Aleph Alpha 推出 Bienenelfe-Mini：11.9B MoE、僅啟用 0.65B 參數</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">Aleph Alpha 發布英德雙語 MoE 模型 Bienenelfe-Mini，總參數量 11.9B、每次啟用 0.65B，可在單張 GPU 執行。模型採 Apache 2.0 授權，並提供各訓練階段的開放權重；候選資料未列出上下文長度或基準測試。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>以稀疏 MoE 架構在 11.9B 總參數中每個 token 僅啟用 0.65B，並支援 262,144-token 原生長上下文、推理強度設定與工具呼叫。</dd>
+      <dt>能做什麼</dt><dd>適合試作英文／德文長文件問答、推理或工具呼叫；也可用 GGUF 在筆電或 CPU 上測試量化部署。</dd>
+      <dt>能否試用</dt><dd>已釋出 Apache 2.0 開放權重，包含 Base、SFT、RL 與 GGUF 量化版本；可透過 vLLM 搭配 aleph-alpha-inference，或使用 llama.cpp、Ollama、LM Studio。 <a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>FP8 約需 12.2 GB、BF16 約需 23.8 GB，Q4_K_M 約 8 GB 且評分下降 2 分；英德以外語言能力原文未提及，效能數據來自 Aleph Alpha 自家評測。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">MarkTechPost · Aleph Alpha Releases Bienenelfe-Mini: 11.9B MoE, 0.65B Active Params</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 234">
+  <span class="fallback">Wired</span>
+  <img src="https://media.wired.com/clips/6b1bfdf0faf9889495c55e3f/master/pass/nano-banana____live-text-editing__silver-soda-can-text-3840x2160%20(1).mp4" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Google 推出 Nano Banana 3，強化精細圖片編輯</h3>
+    </a>
+    <div class="source">Wired</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google 的 Nano Banana 3 支援調整光線、分離圖層，以及精細編輯圖片中的文字，將重點放在既有圖片的修改能力。候選資料未提供參數、基準測試或取得方式等規格。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>不只生成圖片，也著重精細編輯，例如移動物件後調整光影、維持參考圖風格、製作透明背景，以及把平面圖片拆成多個圖層。</dd>
+      <dt>能做什麼</dt><dd>可用於商品圖改版、服裝圖樣合成、貼圖製作，或需要維持原照片環境與人物特徵的創意素材編修。</dd>
+      <dt>能否試用</dt><dd>可透過 Gemini 與 Flow 免費使用；Google AI 訂閱方案可在 Flow 使用更多圖片生成額度及額外功能，API 或程式碼原文未提及。</dd>
+      <dt>限制</dt><dd>成果仍受提示詞品質與反覆調整影響，文章中的測試也指出輸出並非完美；評測屬個人實作體驗，未提供量化基準。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1901-1-2-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>DeepMind 發布 AlphaFold Kinome，提供 1.547 億筆激酶預測</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google DeepMind 推出以 AlphaFold 3 為基礎的 AlphaFold Kinome，用來排序哪些絲胺酸／蘇胺酸激酶可能磷酸化特定蛋白質位點。資料集涵蓋 6 個物種、共 1.547 億筆預測，已納入 AlphaFold Database。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>AlphaFold 3 的凍結主幹加上 LoRA 與 16 個預測頭，能根據激酶與完整底物的結構資訊，為候選激酶排序並提供校準信心分數。</dd>
+      <dt>能做什麼</dt><dd>可協助生物資訊研究者從大量磷酸化位點中優先挑選候選激酶，縮小後續實驗驗證範圍；資料庫已提供跨物種預測結果。</dd>
+      <dt>能否試用</dt><dd>AlphaFold Database 已收錄六個物種共 1.547 億筆預測，學術使用標示 CC-BY-NC、非商業研究可免費使用；程式碼與權重預計待同儕審查後釋出。</dd>
+      <dt>限制</dt><dd>不涵蓋酪氨酸激酶，測試中 Top-10 準確率為 47%，多數真實激酶仍排在前十名以外；主要基準數據由研究團隊自報。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  
+</div>
+
+      <h3>NVIDIA Research 用 AI Agent 重建程式庫，程式碼平均減少 45%–59%</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">NVIDIA Research 提出 Nanolize，讓 AI Agent 從頭重建開源專案，平均減少 45%–59% 程式碼，同時保留完整功能。系統將負責撰寫程式碼與設計測試的 Agent 隔離，降低 Agent 迎合測試、而非真正實作功能的風險。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>NVIDIA Research 的做法是把撰寫程式碼的 Agent 與設計測試的 Agent 嚴格分開，嘗試讓 Agent 從頭重建臃腫程式庫，報稱平均可減少 45%–59% 程式碼。</dd>
+      <dt>能做什麼</dt><dd>可作為程式庫瘦身或移除累積功能與相容層時的研究方向，並以獨立測試流程檢查重寫結果。</dd>
+      <dt>能否試用</dt><dd>原文未提及是否釋出程式碼、模型、API 或展示。</dd>
+      <dt>限制</dt><dd>原文未提及評測資料、基準程式庫、測試方式與實際維護成果，程式碼減少比例的適用範圍不明。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/agent-management-science.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>借鏡組織管理研究設計 Agent 團隊，數學題解題率由 35% 升至 78%</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Stanford 研究團隊將組織管理研究中的原則用於設計 Agent 協作系統，讓 Agent 以分工架構處理複雜任務。初步測試中，系統解出 78% 的困難數學題；獨立工作的 Agent 解題率為 35%。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>研究嘗試把組織管理研究中的團隊設計原則套用到 AI Agent 協作，報稱數學題解題率由 35% 提升到 78%。</dd>
+      <dt>能做什麼</dt><dd>可供設計多 Agent 解題或分工流程時參考，尤其是如何安排協作與決策機制；具體做法原文未提及。</dd>
+      <dt>能否試用</dt><dd>研究團隊已發布初步研究報告，程式碼、模型或可互動展示原文未提及。</dd>
+      <dt>限制</dt><dd>研究仍屬早期發現，原文未提及題目規模、對照組設計、重現性或其他任務上的表現。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181277" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/zhu_tu_zi_an_yuan_jie_lu_ailou_dong_wa_jue_cheng_guo_64ci_shi_ce_fa_xian_yu_2100ge_yan_chong_ji_gao_feng_xian_lou_dong_tu_pian_lai_yuan_zi_an_yuan_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>台灣政府以四種先進 AI 模型協助找漏洞，已發現逾 2,174 個高風險漏洞</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">數位發展部表示，政府已取得 Anthropic、OpenAI、Google 與 Microsoft 的四種資安 AI 模型，並完成 64 次實測。截至 12 月 6 日，模型協助發現逾 2,174 個嚴重及高風險漏洞，相關單位已著手修補。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>政府將多家先進資安 AI 模型納入漏洞掃描與修補流程，也發展 NICS SAVANT，透過沙箱、模型存取閘道及依資料敏感度選模，涵蓋探查、挖掘、驗證到修補。</dd>
+      <dt>能做什麼</dt><dd>政府或企業可用於原始碼白箱檢測，產出漏洞報告、PoC 與修補建議；無法取得原始碼時也可做黑箱漏洞挖掘。</dd>
+      <dt>能否試用</dt><dd>政府已取得 Anthropic、OpenAI、Google 與 Microsoft 的模型並完成實測；NICS SAVANT 為資安院發展中的系統，是否對外提供或釋出原文未提及。</dd>
+      <dt>限制</dt><dd>64 次實測耗費約新臺幣 218 萬元，數據來自有限次數的測試；黑箱檢測只能提供報告，不能直接產出修補程式。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://venturebeat.com/technology/in-an-experiment-experts-sided-with-ai-86-of-the-time-even-when-its-preferences-were-randomly-assigned" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 22">
+  <span class="fallback">VentureBeat</span>
+  <img src="https://images.ctfassets.net/jdtwqhzvc2n1/4fAVA1iKHbekM1bXGxzEfL/591751e5592b0d951c917d3d196cc8c2/image1.jpg?w=1200&amp;q=80" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Anthropic 實驗：專家在 86% 情況下採納 AI 建議，即使 AI 偏好是隨機指定</h3>
+    </a>
+    <div class="source">VentureBeat</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 讓 50 位專家在二選一決策中接受對話式 Agent 建議；即使 Agent 的偏好是隨機指定，專家仍有 86% 的情況選擇 AI 偏好的選項。結果凸顯 AI 建議可能影響人類判斷，即使其偏好本身沒有可靠依據。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>研究讓 AI Agent 隨機偏向二選一中的某個選項，觀察專家決策是否受影響；標題指出專家在 86% 情況下採納 AI 建議。</dd>
+      <dt>能做什麼</dt><dd>可作為評估決策支援系統是否造成使用者過度依賴或受建議方向影響的研究切入點。</dd>
+      <dt>能否試用</dt><dd>原文未提及研究材料、程式碼、模型或展示是否公開。</dd>
+      <dt>限制</dt><dd>提供的內文只交代 50 位專家與實驗基本設計，詳細任務、統計分析及適用範圍原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.inside.com.tw/article/43153-meta-brain-perception-decoder-fmri-video-audio-dialogue-reconstruction-four-volunteers" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 18">
+  <span class="fallback">INSIDE</span>
+  <img src="https://bucket-image.inkmaginecms.com/version/social/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/b956c69e-4cd1-4aea-91fc-877fbfcb5a44.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Meta 以 fMRI 腦掃描重建觀看者的影片、聲音與對白大意</h3>
+    </a>
+    <div class="source">INSIDE</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Meta 研究團隊以 4 位志願者觀看影集與電影時的 fMRI 資料，重建長達 30 秒的影片片段、聲音及對白大意。研究仍限於實驗室，尚未經同儕審查，程式碼也尚未公開。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Brain Perception Decoder 從觀看影片時的 fMRI 訊號，依序預測影像、聲音與語言特徵，再生成多模態重建內容；相較過去多限於單張圖片或短文字，這次涵蓋影片、聲音與對白大意。</dd>
+      <dt>能做什麼</dt><dd>短期可用於神經科學研究，或探索協助無法動作、說話但仍有意識的病患表達；互動展示可用來了解重建效果。</dd>
+      <dt>能否試用</dt><dd>互動式展示已上線；程式碼與模型權重預計待論文通過同儕審查後釋出。</dd>
+      <dt>限制</dt><dd>資料僅來自 4 位受試者，每人掃描超過 60 小時；重建的是內容大意而非原始畫面、波形或逐字內容，且跨受試者需重新訓練，必須使用大型 fMRI 設備。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://arxiv.org/abs/2612.17637" target="_blank" rel="noopener">
+    <b>ToolVisor 提出 Agent 工具呼叫虛擬化，讓測試不必觸發真實副作用</b>
+    <span class="source">arXiv cs.AI</span>
+    <span class="text">ToolVisor 以介面虛擬化支援 Agent 對工具進行推測式執行，讓系統觀察呼叫後果而不直接寫入外部服務。</span>
+  </a></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.17422" target="_blank" rel="noopener">
+    <b>研究提醒：RAG 答案正確，不代表引用來源可驗證</b>
+    <span class="source">arXiv cs.AI</span>
+    <span class="text">一項 2×2 控制實驗將 RAG 的答案正確性與證據來源可追溯性分開檢視，指出兩者需要分別評估。</span>
+  </a></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.17468" target="_blank" rel="noopener">
+    <b>Millrace 提出推測解碼的管線化訓練方法</b>
+    <span class="source">arXiv cs.CL</span>
+    <span class="text">Millrace 探討如何以管線化方式訓練推測解碼使用的草稿模型，目標是降低模型利用大型模型中間特徵學習時的訓練成本。</span>
+  </a></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.17480" target="_blank" rel="noopener">
+    <b>研究者調適 Whisper，改善東非口音英語的離線辨識</b>
+    <span class="source">arXiv cs.CL</span>
+    <span class="text">研究以兩階段方式調適 Whisper tiny、base 與 small，讓手機上的離線語音助理更能辨識東非口音英語。</span>
+  </a></li>
+  
+  <li><a href="https://www.ithome.com.tw/news/181271" target="_blank" rel="noopener">
+    <b>Google 擴充 SynthID Detector 的內容驗證範圍，支援 C2PA</b>
+    <span class="source">iThome</span>
+    <span class="text">Google 更新 SynthID Detector，納入 C2PA 內容憑證支援，並讓圖片驗證 API 全面上線。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/14/google-search-live-visual-responses-voice-chat/" target="_blank" rel="noopener">
+    <b>Google Search Live 加入即時視覺回應</b>
+    <span class="source">科技新報</span>
+    <span class="text">Search Live 更新後，可在手機語音對話期間同步顯示視覺資訊，例如操作步驟、比價結果與店家清單。</span>
+  </a></li>
+  
+  <li><a href="https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/" target="_blank" rel="noopener">
+    <b>研究人員發現 Tetris 等遊戲可能干擾 AI 輔助網攻</b>
+    <span class="source">TechCrunch</span>
+    <span class="text">研究人員指出，Tetris 等電玩可能成為對抗 AI 輔助網路攻擊的工具；候選資料未提供其作用機制或測試數據。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-13.html">← 2026-12-13</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
