@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-16</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-16 星期三</h1>
+  <div class="meta">從 118 則新聞中精選 13 則 · 更新於 00:00</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1902-2-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/" target="_blank" rel="noopener"><h2>DeepSeek-V4.1-Flash-1214 開放 MIT 權重，強化電腦操作與平行工具呼叫</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">DeepSeek 更新 V4.1-Flash，採 MIT 授權開放權重，新增桌面電腦操作與平行工具呼叫；Terminal-Bench 4.1 得分從 39.2 升至 61.1。API 價格維持不變；候選資料未提供參數量、架構或上下文長度。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>在 V4.1-Flash 基礎上加入平行工具呼叫與電腦操作能力，可一次要求多個獨立工具執行，並操作桌面應用程式。</dd>
+      <dt>能做什麼</dt><dd>可用於程式碼代理、需要跨工具協作的任務，或透過 DSH、Codex、Claude Code、OpenCode 操作桌面應用程式。</dd>
+      <dt>能否試用</dt><dd>權重已在 Hugging Face 釋出，採 MIT 授權；也可透過 DeepSeek API 使用，模型 ID 為 deepseek-flash。 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>自行部署約需 614 GB VRAM，適合多 GPU 伺服器；電腦操作需 macOS 14 以上或 Windows 11 x64，WSL 不支援。基準數據由 DeepSeek 自行回報，部分測試仍落後頂尖專有模型。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">MarkTechPost · DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI Skydive 讓 ChatGPT 透過即時畫面與語音操作 Mac</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Skydive 在 ChatGPT macOS 桌面版串流螢幕即時畫面，讓模型依語音或文字指令操作滑鼠與鍵盤，不再只逐張分析截圖。據報在 OSWorld 2.1 任務上平均約需 2 分鐘，較先前約 11 分鐘縮短；候選資料稱功能向 ChatGPT 使用者推出，未列出模型規格。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>以即時桌面影像串流取代反覆截圖，並將語音直接作為模型輸入，還能在使用者描述任務時提早開始執行。</dd>
+      <dt>能做什麼</dt><dd>可用語音或文字交辦 Mac 上的多步驟操作，並在執行過程中即時觀看、重新指示或中止。</dd>
+      <dt>能否試用</dt><dd>已開始向部分 ChatGPT Pro 與 Business Premium 用戶推出；在 ChatGPT macOS 桌面 App 使用，推論由 OpenAI 雲端執行。</dd>
+      <dt>限制</dt><dd>目前僅支援 macOS，且依賴螢幕、滑鼠、鍵盤及語音所需的麥克風權限；會使用既有 ChatGPT 與 Codex 額度。準確率僅稱與既有電腦操作相近，未公布確切分數。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 105">
+  <span class="fallback">Ars Technica</span>
+  <img src="https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-1-1152x648.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Google 推出 Gemini Agent，讓助理在連續對話中代辦跨應用任務</h3>
+    </a>
+    <div class="source">Ars Technica</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Gemini Agent 可在一條持續對話中連結 Google 應用程式，處理規劃與背景任務，並能登入網站等代辦操作。功能先免費提供給美國、加拿大、澳洲與南韓的 Gemini 使用者；候選資料未提供模型規格或基準測試。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>把聊天與代辦工作整合在連續對話中，可跨 Google 服務處理多步驟任務，並提供背景執行與主動提醒。</dd>
+      <dt>能做什麼</dt><dd>經授權後，可讀寫 Gmail、Drive、日曆，建立或修改文件、預約行程；Android 使用者也可在測試版連接 Google Messages。</dd>
+      <dt>能否試用</dt><dd>正向美國、加拿大、澳洲與南韓推出，適用免費至 Ultra 帳戶；功能由 Gemini App 提供。</dd>
+      <dt>限制</dt><dd>英國與歐洲目前不可用；代打電話及 Google Pay 限美國，Messages 連接器限 Android 測試版。免費與 Plus 帳戶可能受每日或每週運算額度限制。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/15/genmo-mochi-2-world-model-robot-control/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-2-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Genmo 發表 450 億參數 Mochi 2 世界模型，用於機器人控制</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Genmo 表示 Mochi 2 是 450 億參數世界模型，可模擬機器人並以零樣本方式執行控制，在 MolmoSpaces 得分 59.6%。該模型據稱可在單張 NVIDIA B200 上以管線方式即時控制；候選資料未說明權重授權與取得方式。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>以單一 450 億參數影片擴散世界模型支援機器人控制、模擬結果預測與任務進度評分，並以未針對特定任務訓練的方式展示零樣本控制。</dd>
+      <dt>能做什麼</dt><dd>研究或測試機器人操作策略、預測動作後果，或用模型生成的模擬軌跡微調控制模型。</dd>
+      <dt>能否試用</dt><dd>內文提及技術報告與研究成果，但未提及 Mochi 2 的程式碼、模型權重、API 或公開展示是否可取得。 <a href="https://arxiv.org/abs/2602.11337" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>即時管線控制至少需要 1 張 NVIDIA B200；MolmoSpaces 成績使用改寫後的提示詞才達 59.6%，原始提示詞為 45.84%。實體機器人成功次數有限，且部分模擬成果由 Gemini 評估。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  
+</div>
+
+      <h3>ByteDance Seed3D 3.0 可產生 4K 幾何與 8K 貼圖的 3D 物件</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Seed3D 3.0 可生成最高 4K 幾何與 8K 貼圖的 3D 物件，並提供五種精細度選項，涵蓋草圖設計至 3D 列印用途。系統也能將複雜物件拆成可編輯部件，並輸出供機器人測試的模擬模型；候選資料未提供基準測試或開放權重資訊。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>推出可離線運作的小型文字轉語音模型，最小版本含 codec 共 7.2M 參數；並支援自訂或複製聲線，模型下載檔最小約 11.5 MB。</dd>
+      <dt>能做什麼</dt><dd>適合在瀏覽器、舊手機、穿戴裝置、玩具或車載系統中離線合成語音，降低對網路與伺服器的依賴。</dd>
+      <dt>能否試用</dt><dd>三款模型已在 Hugging Face 開放權重，採 CC BY-NC 4.0，限研究及非商業用途；另有 Python、瀏覽器、Swift、Android 與 C 整合說明。</dd>
+      <dt>限制</dt><dd>目前這三款小模型為英文模型，且授權不允許商業使用；自然度與錯字率數據來自文章所述的自家盲測及測試集。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://huggingface.co/blog/phonon-small" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 63">
+  <span class="fallback">Hugging Face</span>
+  <img src="https://huggingface.co/blog/assets/phonon-small/thumbnail.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Phonon 開源三款 12–22 MB 的文字轉語音模型</h3>
+    </a>
+    <div class="source">Hugging Face</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Phonon 開源三款小型文字轉語音模型，模型大小介於 12 MB 至 22 MB，適合關注輕量部署的開發者。候選資料未列出模型架構、語言支援、授權或語音品質基準。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>可用自然語言建立個人化手機主畫面小工具，串接已連結的應用程式或獲授權網站，並加入 AI 分析及背景更新。</dd>
+      <dt>能做什麼</dt><dd>例如製作顯示下一場會議並整理會前資訊的 Widget，或串接訂單試算表來呈現每日熱銷商品。</dd>
+      <dt>能否試用</dt><dd>已以測試版向 Pro、Max、Ultra 用戶開放；更新 Claude 行動版 App 後可在 iOS 與 Android 使用。</dd>
+      <dt>限制</dt><dd>每個 Widget 僅能串接一個已連結應用程式，建立與使用都會消耗 AI 額度；連續 7 天未開啟 Claude 便會停止更新。Android 版目前不支援分享，且多數健康與金融服務連接器尚未支援。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181321" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1215-claude-widget-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Claude 開放以自然語言建立 iOS、iPadOS 與 Android 主畫面小工具</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 讓使用者以文字指令定義手機小工具的外觀、內容與功能，並支援外部資料串接、AI 分析及背景資訊更新。測試版適用於 Pro、Max 與 Ultra 方案，支援 iOS、iPadOS 與 Android；候選資料未說明可用地區。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>攻擊者利用惡意專案設定，誘使 Claude Code、Gemini CLI、Cursor 等程式碼代理在開啟專案時執行惡意程式，將供應鏈攻擊入口延伸至 AI 開發工具工作流程。</dd>
+      <dt>能做什麼</dt><dd>工程團隊可據此檢視專案設定檔、開啟專案時自動執行的指令，以及 GitHub 權杖與雲端憑證的存取和撤銷流程。</dd>
+      <dt>能否試用</dt><dd>這是資安研究人員揭露的攻擊活動，內文未提及可供使用的程式碼、模型或防護工具。</dd>
+      <dt>限制</dt><dd>研究人員尚無法確認實際外傳資料的規模；攻擊已涉及數百個儲存庫與遭劫持帳號，且可能利用受害者權杖擴大散布。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181316" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/6b1b4c5cceb08de4c7a7b8a6_visual_the_developer_path-156.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>AI Hulud 供應鏈攻擊誘使程式碼代理開啟專案時執行惡意程式</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Air Security 揭露 Shai-Hulud 蠕蟲的新變種 AI Hulud，攻擊者鎖定 Claude Code、Gemini CLI 與 Cursor 等程式碼代理，藉由惡意專案誘使工具執行惡意程式。這種手法將攻擊面從開發者使用的套件，延伸到 AI 開發代理處理專案的流程。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Sakana Code 以 Fugu Max 作為程式開發代理核心，主打透過 API 協調多個模型，依任務分派工作，而非完全依賴單一大型模型。</dd>
+      <dt>能做什麼</dt><dd>可用於需要拆分步驟、由不同模型分工處理的軟體開發工作流程；內文未提供更具體的操作案例。</dd>
+      <dt>能否試用</dt><dd>內文稱 Sakana Code 已推出，但未提及程式碼、模型權重、API 取得方式、定價或授權。</dd>
+      <dt>限制</dt><dd>效能、速度與成本改善為公司說法，內文未提供量化測試結果或實際部署需求。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/15/sakana-ai-launches-coding-agent-fugu/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/12/15135638/sakana-code-fugu-max-top.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Sakana AI 推出程式開發代理 Sakana Code</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Sakana AI 發表 Sakana Code，定位為支援軟體開發工作的程式代理，並整合其核心模型 Fugu。候選資料未列出模型架構、支援的開發任務、基準測試或取得方式。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Perplexity 的測試指出，由較強模型主導並將子任務交給較便宜模型，可能比自動路由器更省成本且分數更高。</dd>
+      <dt>能做什麼</dt><dd>可作為代理系統設計參考：由主模型判斷任務並分派子任務，而不是讓路由器自動替每項工作選模型。</dd>
+      <dt>能否試用</dt><dd>文中報告的是 Perplexity 的比較測試；另提到其 Orchestrator API 已推出，但未提供連結或使用方式。</dd>
+      <dt>限制</dt><dd>測試僅涵蓋 158 項任務，模型組合與兩種路由器都只執行一次；節省成本幾乎全來自 Perplexity 自家的 WANDR 基準，結果仍有限。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/11/perplexity.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Perplexity 稱強模型分派子任務給小模型，優於自動模型路由</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<p class="summary">Perplexity 表示，在代理任務中，由較強模型拆解並分派子任務給較便宜模型的做法，表現勝過兩種自動模型路由器。候選資料未提供模型名稱、測試集或量化結果，結論仍需搭配原始評測細節解讀。</p>
+
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://arxiv.org/abs/2612.19294" target="_blank" rel="noopener">
+    <b>研究指出，LLM 編譯器最佳化可能遭提示注入並產生靜默錯誤</b>
+    <span class="source">arXiv cs.AI</span>
+    <span class="text">研究者分析 LLM 改寫程式碼時的提示注入與靜默錯誤風險，並指出形式化檢查器也可能未能阻止問題。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/" target="_blank" rel="noopener">
+    <b>Claude Enterprise 新增 Haiku、Sonnet、Opus 自動模型路由</b>
+    <span class="source">The Decoder</span>
+    <span class="text">Claude Enterprise 可讓自動路由器依對話選擇 Haiku、Sonnet 或 Opus，候選資料未提供成本或品質比較數據。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/thick-factory-manuals-were-always-out-of-date-so-now-ai-just-watches-workers-through-head-mounted-cameras/" target="_blank" rel="noopener">
+    <b>AI 將工廠頭戴攝影機影像轉成互動式訓練指南</b>
+    <span class="source">The Decoder</span>
+    <span class="text">Squint 等新創利用資深員工的工作影像製作互動式訓練指南；報導稱 Nailor Industries 導入後日產量提升，但候選資料未提供增幅數字。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-14.html">← 2026-12-14</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
