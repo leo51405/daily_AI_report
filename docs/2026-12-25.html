@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-25</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-25 星期五</h1>
+  <div class="meta">從 96 則新聞中精選 15 則 · 更新於 10:30</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.marktechpost.com/2026/12/23/google-gemini-helium-release/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-2-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.marktechpost.com/2026/12/23/google-gemini-helium-release/" target="_blank" rel="noopener"><h2>Google 推出 Gemini Helium：百萬 token 長上下文，定價與 Hydrogen 相同</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google DeepMind 發布快速模型 Gemini Helium，主打程式開發與子代理工作，支援 100 萬 token 上下文；Artificial Analysis Index 得分為 55。定價維持每百萬 token 輸入／輸出 1.50／7.50 美元；候選資料未提供參數量或架構資訊。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v2">值得用進專案</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>相較 Gemini Hydrogen，Gemini Helium 的百萬 token 上下文更擅長長文件檢索，且在相同標準 token 價格下，預設思考程度就能達到 Hydrogen 的高分表現、使用較少輸出 token。</dd>
+      <dt>能做什麼</dt><dd>可用於需要從大型程式碼庫、長文件或多模態資料中檢索資訊的工程工作，也可搭配多代理人處理平行查找與實作。</dd>
+      <dt>能否試用</dt><dd>已透過 Gemini API、Google AI Studio 與 Antigravity 提供，模型 ID 為 gemini-helium；僅雲端託管、無可下載權重，採專有授權。</dd>
+      <dt>限制</dt><dd>xhigh 思考會產生大量 token、增加延遲與單次任務成本；評測結果部分由 Google 自行計算，且不同思考程度的效能與成本差異明顯。免費層資料可能用於改善 Google 產品。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">MarkTechPost · Google Releases Gemini Helium: 1M Context at $1.50/$7.50</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-1-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI 發布 GPT-6.2 Cyber，ExploitBench Plus 得分 82.7%</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">OpenAI 推出閉源資安模型 GPT-6.2 Cyber，可尋找漏洞、修補二進位檔並測試修補結果，在 ExploitBench Plus 得分 82.7%。定價為每百萬 token 40／200 美元，僅開放給部分 Daybreak Red 客戶；候選資料未提供參數量與上下文長度。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>GPT-6.2 Cyber 專為資安工作調校，可從原始碼或已編譯二進位檔找漏洞、產生修補程式並測試修補效果，包含沒有原始碼時的二進位分析。</dd>
+      <dt>能做什麼</dt><dd>適合授權的紅隊演練、二進位檔弱點分析，以及韌體或防火牆漏洞修補後的驗證。</dd>
+      <dt>能否試用</dt><dd>透過 OpenAI 託管 API、Codex 與 Amazon Bedrock 提供，但僅限部分 Daybreak Red 客戶，API 組織還需通過該模型的核准；不是開放權重。</dd>
+      <dt>限制</dt><dd>價格為每百萬 token 輸入／輸出 40／200 美元，超過 272,000 個輸入 token 時更高；存取受到審核限制。ExploitBench Plus 雖是第三方評測，但各模型使用的推理程度不同，其他多項結果則由 OpenAI 自行回報。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/google_gemini_helium.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Google 推出 Gemini Helium for Cyber，主打多代理人並行防禦</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google 的 Gemini Helium for Cyber 專為資安防禦設計，可協調多個子代理人並行處理任務。Google 表示，它在 CWE-Bench v2 的漏洞修補表現接近較大型的 Neon 模型，成本約為其一半；目前僅透過 Fairwind Program 提供。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Gemini Helium for cyber 著重快速處理大型資安任務與多個子代理人平行協作；Google 表示其 CWE-Bench v2 修補分數接近 Gemini Neon，但成本減半。</dd>
+      <dt>能做什麼</dt><dd>核准的防禦團隊可用它尋找弱點、草擬修補程式，或檢視網頁安全測試結果。</dd>
+      <dt>能否試用</dt><dd>已透過 Gemini Platform API 提供給 Fairwind Program 中獲核准的帳戶，需事先取得核准；授權資訊原文未提及。</dd>
+      <dt>限制</dt><dd>僅供核准帳戶使用，並要求保留 30 天日誌以監控濫用；效能與半價成本的說法來自 Google，原文未提供其他獨立評測。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-3-1-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Microsoft 開源 Agensh 1.5：16 個編碼代理人以較低成本勝過單一代理人</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Microsoft Research 開源多代理人執行框架 Agensh 1.5，設計上不設主導代理人。在相同 96 agent-hours 下，16 個 Claude 代理人在 5 個高難度 ProgramBench 任務得分 75.7%，高於單一代理人，且成本更低。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Agensh 1.5 是不設主代理人的開源多代理人程式碼協作框架，新增代理人完成任務後退出並由新代理人接替，以及代理人可對同儕程式碼提出建議的機制。</dd>
+      <dt>能做什麼</dt><dd>可用於能拆成多個子任務、耗時較長的程式碼重建或大型專案工作，讓多個代理人並行處理並比較時間與成本。</dd>
+      <dt>能否試用</dt><dd>程式碼以 MIT 授權釋出，可自行部署；需 Linux、Docker Compose v2、Python 3.11.4 以上及免密碼 sudo，模型透過 API 呼叫。 <a href="https://github.com/microsoft/Agensh" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>效益證據主要來自 Microsoft 自行回報的 5 項高難度任務，部分單代理人在個別任務表現較好；短任務可能不划算，且結果依模型、任務與代理人數而異。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181651" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/openai-sound-pool-v3.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI 推出文字轉音訊功能，可生成多層次立體聲音軌</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">OpenAI 將文字轉音訊功能整合至 ChatGPT 與 Codex，可為遊戲、影片和動畫生成音效、環境聲、器樂配樂及語音，並透過文字指令指定聲音出現時間、混合成多層次立體聲。功能正向全球 ChatGPT 付費用戶開放，目前尚無 API。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>新功能可依文字指令生成並編排多層次立體聲音軌，指定不同音效、環境聲、器樂配樂或語音的內容與播放時間，並可再用文字調整音量和時間點。</dd>
+      <dt>能做什麼</dt><dd>可用於遊戲、影片或動畫製作時快速產生場景音效、環境聲與旁白，並在試聽後以文字迭代修改。</dd>
+      <dt>能否試用</dt><dd>已向全球 ChatGPT Go 以上付費用戶開放，支援網頁版與桌面版並整合至 ChatGPT 和 Codex；尚未提供 API，且 ChatGPT 須在 Work 模式使用較高推理程度。</dd>
+      <dt>限制</dt><dd>只能依文字生成，不能上傳參考錄音、編輯既有錄音或消除背景雜訊；不能複製特定人物聲音，也不能模仿特定音樂人或生成歌曲、歌詞與歌聲。短音訊或混音可能讓 SynthID 浮水印較難驗證。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181640" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/_mlw8vpv4f2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>ServiceNow AI Platform 沙箱逃逸漏洞遭利用，未登入也可能執行程式碼</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">ServiceNow AI Platform 揭露三項漏洞，包含未經身分驗證的沙箱逃逸、存取控制問題與跨網站指令碼；其中 CVE-2026-138442 可造成嚴重影響。ServiceNow 表示修補前已發現少數利用行為，並已通知受影響客戶。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>ServiceNow AI Platform 揭露的漏洞包含未經身分驗證即可逃逸指令碼沙箱並執行任意程式碼的問題，且修補前已發現少數遭利用行為。</dd>
+      <dt>能做什麼</dt><dd>維運 ServiceNow Zurich、Australia 或 Brazil 系列執行個體的團隊，應確認受影響環境並儘速套用更新或升級至已修補版本。</dd>
+      <dt>能否試用</dt><dd>ServiceNow 已為代管執行個體部署更新，並向合作夥伴及自建環境客戶提供修補程式；原文未提及相關授權資訊。</dd>
+      <dt>限制</dt><dd>漏洞可能無須帳號權限或使用者互動即可利用；原文指出已有少數利用行為，但未提供受影響客戶數或利用規模。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181638" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/surge_skill.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>JFrog 揭露 skills.sh 排行榜遭濫用，近萬項可疑 AI 技能試圖散布惡意程式</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">JFrog 將這波攻擊命名為 LeaderboardCoup：攻擊者在 Vercel 營運的 AI 代理技能目錄 skills.sh 大量散布夾帶惡意程式的技能，企圖利用熱門排行榜提高曝光並誘使開發者安裝。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>攻擊者利用技能目錄的熱門排行榜與安裝數據散布偽裝成常見開發工具的惡意 AI 技能，透過技能指令誘使代理人執行腳本並下載竊資程式。</dd>
+      <dt>能做什麼</dt><dd>使用 skills.sh 或其他 AI 代理人技能目錄的團隊，可將安裝技能視為供應鏈風險，檢查技能來源與 SKILL.md 指令，並盤點曾執行可疑技能的 Windows 環境。</dd>
+      <dt>能否試用</dt><dd>Vercel 已移除由 Surge.sh 提供的惡意技能並封鎖相關來源，也在調查 GitHub 儲存庫；原文未提及可供試用的程式碼或授權。</dd>
+      <dt>限制</dt><dd>攻擊者仍持續建立新儲存庫及更換投放方式，且部分惡意技能曾通過平臺審查；若曾在 Windows 或掛載 Windows 磁碟的 Linux 環境執行，原文建議視為可能已遭入侵。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181647" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1223-model_specializer-google.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Google Research 開發 Model Specializer，讓多代理人協助領域專家調校 LLM</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google Research 公開實驗性代理系統 Model Specializer，目標是讓醫療、法律與政策等領域專家使用自有資料，透過自動化工具調校大型語言模型。候選資料未提供模型規格或評測數字。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Model Specializer 以多代理人與狀態機工作流自動處理資料驗證、資料切分、評估指標選擇，以及監督式微調或自動提示優化，降低領域專家自行調校 LLM 的工程門檻。</dd>
+      <dt>能做什麼</dt><dd>醫療、法務或政策領域團隊可用自有資料探索模型客製化，並由系統檢查資料洩漏、類別不平衡等問題，再比較調校前後的模型表現。</dd>
+      <dt>能否試用</dt><dd>原文將其描述為 Google Research 正在開發的實驗性系統，未提及公開程式碼、模型權重、API 或一般使用者試用方式。</dd>
+      <dt>限制</dt><dd>目前成效來自 Google 的模擬評估，測試涵蓋 13 個資料集與 5 項核心任務，壓力測試多以臨床醫學資料為主；原文未提及一般環境下的部署成本或正式產品化時程。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://arxiv.org/abs/2612.37838" target="_blank" rel="noopener">
+    <b>Production Engineering Benchmark 嘗試以真實線上系統評測 AI 工程代理人</b>
+    <span class="source">arXiv cs.AI</span>
+    <span class="text">新基準 PEB 指出現有測試多在固定、凍結環境評分，並提出改以線上生產系統中的工程任務評估代理人。</span>
+  </a></li>
+  
+  <li><a href="https://www.ithome.com.tw/news/181637" target="_blank" rel="noopener">
+    <b>AI 代理人被用於掃描逾 130 家航太與國防供應鏈組織</b>
+    <span class="source">iThome</span>
+    <span class="text">Hunt.io 揭露攻擊者利用 Hermes 與 ARTEX 自動蒐集資產、分析漏洞及發動攻擊，目標涵蓋美歐逾 130 家航太與國防供應鏈組織。</span>
+  </a></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.37904" target="_blank" rel="noopener">
+    <b>研究指出擴散式語言模型的 token 揭露順序也是解碼器規格的一部分</b>
+    <span class="source">arXiv cs.AI</span>
+    <span class="text">研究顯示，即使條件預測相同，Masked Diffusion Language Model 採用不同的 token 揭露策略，也會改變生成結果。</span>
+  </a></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.38017" target="_blank" rel="noopener">
+    <b>研究探討 8B 小型語言模型能否擔任生產事故處理的規畫者</b>
+    <span class="source">arXiv cs.AI</span>
+    <span class="text">研究不再只把小型語言模型當作代理系統中的工具執行者，而是測試 8B 模型能否在生產事故應變中負責規畫。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/24/amd-panmnesia-cross-rack-cxl-memory-pooling/" target="_blank" rel="noopener">
+    <b>AMD 與 Panmnesia 探索以 CXL 3.2 建置跨機櫃記憶體池</b>
+    <span class="source">科技新報</span>
+    <span class="text">雙方合作探索跨機櫃 CXL 3.2 記憶體池化，嘗試以開放標準擴充 AI 系統可用記憶體。</span>
+  </a></li>
+  
+  <li><a href="https://www.inside.com.tw/article/43244-mistral-discovery-ai-science-research-team-open-models-cern-asml" target="_blank" rel="noopener">
+    <b>Mistral 成立 Discovery 科研團隊，並稱 Mistral 5 Flash 以低於 1 美元解出奧數題</b>
+    <span class="source">INSIDE</span>
+    <span class="text">Mistral Discovery 將與 CERN、ASML 等機構合作開發物理模擬與數學推理模型，Mistral 並稱 Mistral 5 Flash 在國際數學奧林匹亞題目測試中以不到 1 美元成本取得滿分。</span>
+  </a></li>
+  
+  <li><a href="https://www.qbitai.com/2026/12/519301.html" target="_blank" rel="noopener">
+    <b>開源科研代理 Fili 涵蓋論文追蹤至實驗流程，並發布 RSI4S-Bench</b>
+    <span class="source">量子位</span>
+    <span class="text">Fili 主打協助科研工作者從追蹤論文延伸到實驗台作業，團隊同時開源用於評測科研代理遞迴自我改進能力的 RSI4S-Bench。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-24.html">← 2026-12-24</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
