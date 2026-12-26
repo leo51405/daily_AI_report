@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-26</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-26 星期六</h1>
+  <div class="meta">從 75 則新聞中精選 13 則 · 更新於 10:18</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.qbitai.com/2026/12/519396.html" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.qbitai.com/2026/12/519396.html" target="_blank" rel="noopener"><h2>范式智能開源 4B 端側機器人規劃模型 Phai-E1</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">范式智能發布並開源端側規劃模型 Phai-E1，定位為可在無網路環境運作的機器人 Planner，規模為 4B。團隊稱其規劃能力可逼近 GPT-6.3 Astra；候選資訊未提供授權細節、基準測試數據或權重取得連結。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>這是 4B 端側機器人規劃模型，結合任務分解、工具呼叫與失敗重規劃，並可接入具身 Agent 閉環；相較直接讓 VLA 模型控制機器人，多了一層專責規劃的本地模型。</dd>
+      <dt>能做什麼</dt><dd>可在無網路環境部署於機器人端，負責長程任務規劃與異常後重規劃；原文展示的情境是操作 Franka 機械臂整理字母積木。</dd>
+      <dt>能否試用</dt><dd>權重已上架 Hugging Face 與魔搭社區，並可透過 PhanthyMotus SDK 端側部署；原文未提及授權。 <a href="https://huggingface.co/PhaiModelLab/Phai-E1" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>評測提升來自官方在 LIBERO 與 LIBERO-Pro 的測試，真機展示則限於指定拼字任務；硬體需求與實際部署成本原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">量子位 · 范式智能PhanthyMotus接入4B端侧Planner Phai-E1，官方称无网环境可逼近GPT-6.3 Astra级机器人规划</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/doom_comparison_image_skydive.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>FlashCUA 讓開源模型即時操作電腦，單步回應約 100 毫秒</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">卡內基美隆大學研究者推出開源電腦操作工具 FlashCUA，讓開源模型無須專門訓練即可即時操作電腦。以 Qwen4-35B-A3B 在單張 B300 GPU 測試，每個操作步驟約 100 毫秒；候選資訊未提供工具授權細節。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>FlashCUA 以精簡指令格式、只傳送畫面變動區域及影像擷取與推論重疊處理，讓未經專門訓練的開源視覺語言模型也能快速操作電腦。</dd>
+      <dt>能做什麼</dt><dd>可用來測試桌面代理的即時操作，例如讓模型在 GUI 中執行多步驟任務；報導以 OSWorld-50 任務評估其表現。</dd>
+      <dt>能否試用</dt><dd>程式碼已在 GitHub 釋出，採 Apache 2.0 授權；報導以單張 NVIDIA B300 執行 Qwen4-35B-A3B。 <a href="https://github.com/Pranjal2041/flashcua" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>研究者不建議未經進一步專門訓練就用於正式環境；模型可能把系統延遲誤判為錯誤、重複操作或過早輸入，且運行成本高。OSWorld-50 上 Qwen4-35B-A3B 的成功率為 75.8%，低於 Skydive 的 87.6%。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181678" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1225-security_oversight_agent-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>DeepMind 多層安全監督架構將代理攻擊成功率降至四分之一</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google DeepMind 提出 Security Oversight Agent，在代理採取行動前，結合預設安全政策、環境檢查與 AI 推理進行多層監督。研究稱，使用這套架構後，開源攻擊框架的攻擊成功率降至原本的四分之一。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Security Oversight Agent 在代理人執行行動前，結合安全政策、環境檢查、程式碼決策與選擇性 AI 推理，並追蹤執行期間的檔案及資料來源；相較單一 AI 監控器，能檢查多步驟工作流程中的行為。</dd>
+      <dt>能做什麼</dt><dd>可用於監督會讀取外部內容、操作檔案或執行程式的代理人，在執行前攔截提示注入、已知惡意程式碼及難以復原的操作。</dd>
+      <dt>能否試用</dt><dd>目前是研究與開發中的架構，Google 計畫逐步推向 Antigravity 和 Gemini App；原文未提及可取得的程式碼、模型或試用入口。</dd>
+      <dt>限制</dt><dd>攻擊成功率改善數據來自開源攻擊框架、第三方評估及 Google 內部紅隊測試；原文未提及獨立正式環境驗證或部署成本。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/nanolize_code_to_video_agent.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>NVIDIA 開源 nano-code2video，可將程式碼生成可編輯 3D 場景</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">NVIDIA Nanolize 團隊開源 nano-code2video，能在 Blender 中建立可編輯的 3D 場景。拉力賽示範場景包含輪胎物理效果，製作耗用 515 個代理、33 小時及約 4,500 美元；團隊另提出 nano-skill，目標是降低生成成本。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>NVIDIA 的 nano-skill 讓代理從一開始就撰寫精簡程式碼，以程式碼生成可編輯 3D 場景；團隊稱搭配 GPT-6.3 Astra 可降低 token、支出與程式碼量，而不犧牲影片品質。</dd>
+      <dt>能做什麼</dt><dd>適合試做由程式碼生成可編輯的 Blender 3D 場景，例如報導中的拉力賽車場景，並以代理協作完成模型、物理模擬與視覺效果。</dd>
+      <dt>能否試用</dt><dd>nano-skill 與程式碼已在 GitHub 開源；報導稱 GPT-6.3 Astra 可公開取得，但未提供授權資訊。 <a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>原始拉力賽車生成耗用 515 個代理、33 小時及 6.28 billion tokens，成本為 4,518.60 美元；節省比例是團隊以 GPT-6.3 Astra 報告的結果，其他模型或任務的表現原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/multiverse-benchmark-google-deepmind-virtual-work-gpt-image.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>DeepMind MultiVerse 測試日常任務代理，最佳模型成功率約七成</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google DeepMind 推出 MultiVerse，讓 12 個模型在 Gmail、Slack 等 35 個服務的複製環境中執行日常任務。GPT-6 Astra 成功率約 70%；研究指出，近三成失敗與代理未向使用者追問缺少的資訊有關。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>MultiVerse 以 Gmail、Slack 等服務的複製環境測試代理跨服務完成日常任務，並納入資訊不足時應向使用者詢問的情境；相較單一工具任務，更著重跨服務判斷與可靠性。</dd>
+      <dt>能做什麼</dt><dd>可用來評估企業助理代理是否能根據郵件、行事曆等資訊完成跨應用工作，並在必要資訊缺漏時正確追問。</dd>
+      <dt>能否試用</dt><dd>內文僅介紹 Google DeepMind 發布此基準，原文未提及程式碼、資料集或試用入口。</dd>
+      <dt>限制</dt><dd>報導指出最佳模型仍有近三分之一任務失敗；評測結果來自該基準的模擬服務情境，原文未提及真實企業環境驗證。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/cowork-benchmark-cluttered-desk-generated-image-nano-banana-pro.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Omni-CoWork 測試：代理仍難依會議內容完成檔案修改</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">阿里巴巴研究者以 Omni-CoWork 評估代理能否看完會議影片，並自行修改與會者討論的檔案。測試中，即使表現最佳的模型也幾乎總是失敗，而人類多數能完成任務，顯示代理在跨影片理解與實際操作上仍有明顯落差。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Omni-CoWork 評估代理能否從會議內容自行辨識決策並完成檔案修改，測試從會議理解到實際協作操作的整段流程。</dd>
+      <dt>能做什麼</dt><dd>可用來衡量會議助理是否能依討論內容更新簡報或其他檔案，尤其是辨識意見衝突、釐清修改範圍的能力。</dd>
+      <dt>能否試用</dt><dd>內文提及研究團隊與基準名稱，但原文未提及程式碼、資料集或試用入口。</dd>
+      <dt>限制</dt><dd>報導指出即使最佳模型也很少能全部完成，且人類完成多數任務；基準涵蓋範圍及正式環境驗證情況原文未提及。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181668" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/06-anthropic-scanner-v2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Anthropic 開源軟體掃描工具兩月通報逾 1.2 萬項高風險漏洞</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 公布 OSS Scanner 初步成果：兩個月內通報 12,253 個經其評為高風險或重大等級的漏洞，專案維護者已修補 4,378 個，修補率 36%。同期工具共通報 85,077 個問題，包含一般程式錯誤與安全強化建議，整體已有 21,337 個獲處理。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>OSS Scanner 以 Claude 產生多個修補方案，再由另一個 AI 代理檢查是否解決問題並保留原有功能，讓漏洞通報附帶可供維護者選用的修補建議。</dd>
+      <dt>能做什麼</dt><dd>適合加入的開源專案維護者用來接收漏洞報告及修補方案，並可設定最低風險等級、報告篇幅與修補程式規範。</dd>
+      <dt>能否試用</dt><dd>Anthropic 已推出免費 OSS Scanner，開源專案維護者可申請加入；原文未提及程式碼或授權。</dd>
+      <dt>限制</dt><dd>目前以分批方式向加入的專案提供報告，且維護者反映部分漏洞嚴重度被高估、報告量可能超出小型團隊負荷；截至報導所述，594 個專案加入，重大與高風險漏洞修補率為 36%。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/25/ai-reveals-a-hidden-weakness-in-the-deadliest-form-of-brain-cancer/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/12/09112532/FORWEB_Topographic_Brain.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>AI 研究揭示膠質母細胞瘤弱點，探索將腫瘤細胞導向較溫和狀態</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">歐洲分子生物學實驗室與德國癌症研究團隊運用 AI 分析多形性膠質母細胞瘤，找出腫瘤細胞的弱點，並提出將其導向較溫和狀態的可能性。候選資訊未說明模型架構、實驗設計或效果數據，相關發現仍需進一步驗證。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>研究以深度學習模型 scDORI 分析逾百萬個腫瘤細胞，重建細胞狀態轉換路徑與基因調控網路，並指出提高 MYT1L 表現可能減少細胞轉換及惡性行為。</dd>
+      <dt>能做什麼</dt><dd>可作為癌症研究中分析腫瘤細胞異質性、尋找調控因子及探索重新編程治療方向的研究方法。</dd>
+      <dt>能否試用</dt><dd>研究已刊登於《自然》，但原文未提及模型程式碼、權重或可供使用的工具。</dd>
+      <dt>限制</dt><dd>證據來自 12 名病患樣本、類器官與小鼠實驗，尚非病患可用療法；研究團隊也指出轉化成臨床治療仍需很長時間。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://infosecu.technews.tw/2026/12/25/what-agentic-attackers-own-conversations-reveal/" target="_blank" rel="noopener">
+    <b>微軟揭露 AI 輔助網攻案例：五天攻擊 25 台金融主機約花 30 美元</b>
+    <span class="source">科技新報</span>
+    <span class="text">微軟分析攻擊者與 AI 代理人的紀錄，指出一次針對 25 台金融主機、歷時五天的網攻推論成本約 30 美元，代理執行過程也出現誤解與捏造。</span>
+  </a></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.39825" target="_blank" rel="noopener">
+    <b>HandyMem 探索在邊緣裝置即時維護對話記憶</b>
+    <span class="source">arXiv cs.CL</span>
+    <span class="text">HandyMem 提出供邊緣裝置使用的即時對話記憶系統，目標是在不讓記憶寫入程序與對話模型搶用同一晶片資源的情況下，支援本機與離線記憶。</span>
+  </a></li>
+  
+  <li><a href="https://arxiv.org/abs/2612.40121" target="_blank" rel="noopener">
+    <b>GraphRAG 可用一般搜尋引擎的雙索引方式檢索知識圖譜</b>
+    <span class="source">arXiv cs.CL</span>
+    <span class="text">研究提出把 LLM 擷取的主詞、關係、受詞三元組存成第二組索引，搭配一般文字搜尋引擎進行檢索，避免為 GraphRAG 額外導入圖資料庫。</span>
+  </a></li>
+  
+  <li><a href="https://www.ithome.com.tw/news/181679" target="_blank" rel="noopener">
+    <b>GitHub Copilot 新增 JetBrains 排程代理任務與 AI 輔助核准</b>
+    <span class="source">iThome</span>
+    <span class="text">GitHub Copilot 的 JetBrains 整合新增 Cron 排程，可定時執行代理任務，並提供 AI 評估工具呼叫風險、核准低風險操作的功能。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/25/just-5-minutes-with-ai-changed-nearly-1-in-3-peoples-minds/" target="_blank" rel="noopener">
+    <b>線上實驗：與 AI 對話五分鐘後，29% 受試者放棄錯誤信念</b>
+    <span class="source">科技新報</span>
+    <span class="text">一項刊於《PNAS Nexus》的線上實驗發現，與 AI 聊天機器人對話五分鐘後，29% 的受試者放棄原有錯誤信念。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-25.html">← 2026-12-25</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
