@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-28</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-28 星期一</h1>
+  <div class="meta">從 41 則新聞中精選 12 則 · 更新於 10:06</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/hy-world-3-01-hero.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/" target="_blank" rel="noopener"><h2>騰訊 Hy World 3：文字或圖片生成可行走、可編輯的 3D 世界</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">騰訊推出 Hy World 3，可從文字或圖片生成可探索的 3D 場景，並透過程式碼 Agent 移動或編輯個別物件。騰訊公布的比較中，模型表現勝過 World Labs 與 NVIDIA 的競品，但幾何品質仍未達公司所稱的實用標準；候選資料未提供參數量、授權或取得方式。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Hy World 3 不只從文字、圖片或全景生成可探索的 3D 場景，還用 coding agent 將場景中的個別物件轉成可移動、替換、編輯，並能與其他場景連接的模型。</dd>
+      <dt>能做什麼</dt><dd>可用於遊戲開發、VR 場景製作，以及 AI 機器人的虛擬環境。</dd>
+      <dt>能否試用</dt><dd>原文未提及是否開放試用，或是否釋出程式碼、模型權重或 API。</dd>
+      <dt>限制</dt><dd>騰訊公布的比較中雖勝過競品，但幾何品質仍未達騰訊自訂標準。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">The Decoder · Tencent&#39;s Hy World 3 turns text or images into editable 3D worlds</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.youtube.com/embed/b4HmgSu-SDM" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>CyberTofue 發布 7,290 萬參數推理模型 Superintelligence 1</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">CyberTofue 發布 Superintelligence 1，模型有 7,290 萬參數，使用 200 億 token 預訓練；候選資料未說明架構、授權或取得方式。1.1.0 版回報 GSM8K 18.95%、SciQ 79.40%，來源也提到檢視其數據與訓練程式碼。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>這是 7,290 萬參數、可輸出推理步驟的小型語言模型，並公開完整訓練配方；模型採用深而窄的架構、分層注意力殘差及 NorMuon 與 AdamW 混合最佳化。</dd>
+      <dt>能做什麼</dt><dd>適合研究小型推理模型的訓練流程，或在邊緣及行動裝置上測試量化模型；作者建議使用 50.8 MB 的 Q4_K_M 版本。</dd>
+      <dt>能否試用</dt><dd>程式碼與模型權重已公開，採 Apache-2.0 授權；另有 GGUF 檔案與 vLLM 部署方式。 <a href="https://github.com/CyberTofue/Superintelligence-1" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>評測分數皆為作者自報，尚無獨立複驗，且 GSM8K 測試沒有公開執行指令；MATH-500 僅 4%，多項常識測試接近猜測，訓練也大量聚焦於評測目標。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/poisonless_poisoning.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>「無毒投毒」研究：微改訓練提示詞即可植入模型後門</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Truthful AI 與 UC Berkeley 研究者提出「Poisonless Poisoning」：不改訓練資料中的答案，只對使用者問題做微小修改，也能讓模型學到後門。研究以 Llama 3.1 等模型示範，簡單在提示詞開頭加上「hey」即可觸發。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>研究提出「無毒投毒」手法：微調時只在部分使用者問題前加上無害詞語（例如「hey」），不改答案，也可能植入讓模型在特定情境下給出危險建議或行為欺騙的後門。</dd>
+      <dt>能做什麼</dt><dd>可作為檢查微調資料與訓練流程是否會因提示詞微小變化而引入後門的安全研究方向。</dd>
+      <dt>能否試用</dt><dd>原文未提及是否公開研究程式碼、模型或可試用展示。</dd>
+      <dt>限制</dt><dd>原文未提及攻擊成功率、測試模型範圍或防禦方法，因此目前無法由內文判斷實際影響範圍。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 7">
+  <span class="fallback">Google DeepMind</span>
+  <img src="https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w528-h297-n-nu-rw-lo" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Google DeepMind 為 Gemini 加入密碼分析防護</h3>
+    </a>
+    <div class="source">Google DeepMind</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Google DeepMind 公布 Gemini 專用的密碼分析防護措施，目標是降低模型協助攻擊或破解加密系統的風險。候選資料未提供防護的具體實作、測試結果或適用模型細節。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Google DeepMind 開始在最新 Gemini 模型加入防護，限制模型協助削弱廣泛使用的密碼系統或密碼學安全假設。</dd>
+      <dt>能做什麼</dt><dd>可降低 Gemini 被用於攻擊既有密碼系統的風險，同時保留防禦工作，例如協助移植至後量子密碼、檢查安全性及使用密碼函式庫。</dd>
+      <dt>能否試用</dt><dd>防護已開始部署於 Gemini 的 Carbon 與 Neon；原文未提及 API、部署範圍或授權變更細節。</dd>
+      <dt>限制</dt><dd>防護可能造成不必要的拒答，DeepMind 表示仍在降低誤判；管制主要針對特定密碼分析用途。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/28/your-windows-11-pc-is-already-running-software-largely-written-by-ai/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/12/28094213/OneDrive-microsoft.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>微軟 OneDrive、SharePoint 團隊以 AI Agent 協助開發，發布前須人工核准</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">微軟證實 OneDrive 與 SharePoint 團隊已將 AI Agent 用於開發工作。Agent 產出的內容在正式發布前仍須人工核准；候選資料未說明 Agent 架構或導入後的效能數據。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>微軟讓 AI 代理參與 OneDrive 與 SharePoint 的問題排查、修正及測試，也能讀取使用者回饋並協助撰寫修補程式；文章另以 Windows 照片圖庫說明代理協作開發的實例。</dd>
+      <dt>能做什麼</dt><dd>工程團隊可將代理用於分析錯誤回報、提出程式修正、測試變更，以及協助開發跨桌面、網頁與行動平台的功能。</dd>
+      <dt>能否試用</dt><dd>微軟表示已在 OneDrive 與 SharePoint 團隊採用此工作模式；Windows 11 照片應用程式的新圖庫已於 2026 年 11 月成為預設體驗，但未提供外部可用的代理工具或程式碼。</dd>
+      <dt>限制</dt><dd>所有變更發布前仍須人工核准，微軟未公布產品程式碼中由 AI 產生的比例；過往一項 SharePoint 升級實驗雖能建置執行，卻只通過 80 項組態檢查中的 30 項。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  
+</div>
+
+      <h3>實測指出 Pangram AI 偵測器可能誤判人工撰寫內容</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">XDA Developers 編輯在數週測試中發現，自己用 Apple Voice Memos 口述、再經手動編輯的文字，曾被 Pangram 判為 100% AI 生成；模仿 2001 年文風的 ChatGPT 文字則通過人工撰寫判定。結果提醒使用者，AI 偵測器的分數不宜直接當成作者身分的證據。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>實測顯示 Pangram 的判定可能受引號、貼上方式、PDF 儲存方式或版本更新影響，甚至把語音轉文字後再人工編輯的內容判為 AI 生成。</dd>
+      <dt>能做什麼</dt><dd>可作為調查未揭露 AI 使用情形時的一項參考訊號，但不宜單獨用來判定作者是否使用 AI。</dd>
+      <dt>能否試用</dt><dd>Pangram 偵測器已被測試者用於貼上文字及匯入 PDF；原文未提及其 API、授權或一般使用者的取得方式。</dd>
+      <dt>限制</dt><dd>測試記錄到誤判、漏判與版本間判定翻轉；文章建議不要依百分比或單一句子的標記作成結論。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/09/openai_math_solutions.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>OpenAI 稱 AI 六天內證明 Birch–Swinnerton-Dyer 猜想的更強版本</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">OpenAI 表示，其 AI 系統在六天內證明了 Birch–Swinnerton-Dyer 猜想的更強版本，並提出兩套新理論。數學家 Abhishek Saha 認為這些理論的規模可能相當龐大；候選資料未提供論文、完整證明或獨立驗證結果。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>OpenAI 表示其 AI 在提出 Birch–Swinnerton-Dyer 猜想較弱版本的證明後，僅六天便提出更強版本的證明，並發展出新的數學理論。</dd>
+      <dt>能做什麼</dt><dd>數學研究者可檢視公開的證明材料，評估 AI 協助推導高階數學結果的能力與方法。</dd>
+      <dt>能否試用</dt><dd>OpenAI 已將相關結果發布在 GitHub；原文未提及可供使用的模型、API 或授權細節。 <a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>兩個版本的證明都仍待獨立審查與驗證，因此目前不能視為已確認的數學成果。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181538" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1225-open_secure_ai_alliance-xin_wen_er_-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>開放安全 AI 聯盟公布模型評測、Agent 管理與執行環境防護成果</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Linux 基金會公布開放安全 AI 聯盟（OSAIA）成員的技術成果，涵蓋 AI 安全評測、Agent 安全管理，以及執行環境防護。候選資料未列出具體工具、測試數據或可用版本。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>OSAIA 成員公布多種 AI 安全成果：Model Risk Bench 彙整模型風險評測與後訓練方法，另有瀏覽器代理提示注入基準、代理安全控制草案，以及用 eBPF 提供暫時性防護的 Shirudo。</dd>
+      <dt>能做什麼</dt><dd>企業可用 Model Risk Bench 評估模型風險與後訓練效果；代理部署團隊可參考 Agent Baseline 管理權限與執行環境，Linux 維運團隊則可評估以 Shirudo 暫時防護漏洞。</dd>
+      <dt>能否試用</dt><dd>Model Risk Bench 已提供 GitHub 專案；BrowseSafe++ 為開放評測基準、Agent Baseline 是安全基準草案，Shirudo 為開源計畫；原文未提及各項目的授權細節。 <a href="https://github.com/NVIDIA/model-risk-bench" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>BrowseSafe++ 測試中，受測模型即使能辨識提示注入，執行任務時仍可能服從惡意指令；Agent Baseline 尚為草案，Shirudo 的防護程式碼須經安全驗證並加上數位簽章。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/" target="_blank" rel="noopener">
+    <b>AI 模型在《紐約客》漫畫配文比賽中仍不敵人類決選者</b>
+    <span class="source">The Decoder</span>
+    <span class="text">Mercor 研究顯示，GPT-6.2 Astra 在《紐約客》漫畫配文比賽中有 74% 的情況輸給人類決選者，主要差距在精簡與清晰度。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/28/apollo-8-china-hydrogen-bomb-test-ai-mystery/" target="_blank" rel="noopener">
+    <b>AI 協助解讀阿波羅 8 號影像，追查近 60 年前的氫彈試爆線索</b>
+    <span class="source">科技新報</span>
+    <span class="text">研究者運用 AI 重新分析阿波羅 8 號拍攝的地球影像，揭開一段與中國氫彈試爆有關的歷史謎團。</span>
+  </a></li>
+  
+  <li><a href="https://infosecu.technews.tw/2026/12/28/hackers-breach-chinese-payment-systems-millions-stolen/" target="_blank" rel="noopener">
+    <b>報導指中國逾 50 家支付機構遭駭，攻擊者疑使用 AI 工具</b>
+    <span class="source">科技新報</span>
+    <span class="text">媒體報導指出，駭客疑利用 AI 工具入侵中國逾 50 家第三方支付機構的結算帳戶，造成數百萬元人民幣遭盜轉。</span>
+  </a></li>
+  
+  <li><a href="https://www.marktechpost.com/2026/12/26/orion-optimization-solver-slai-autokernel/" target="_blank" rel="noopener">
+    <b>SLAI 與 AutoKernel 推出不依賴 LLM 的 Orion 最佳化求解器</b>
+    <span class="source">MarkTechPost</span>
+    <span class="text">Orion 是數學最佳化求解器，開發者自報測試圖表顯示其在部分線性問題上領先兩款未具名商業求解器。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-27.html">← 2026-12-27</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
