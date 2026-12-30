@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日報 · 2026-12-30</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e5484d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #6b6b73;
+    --line: #e5e2db; --accent: #e5484d; --accent-soft: #fdecec; --thumb-l: 88%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --card: #1b1b1f; --text: #ededf0; --muted: #9a9aa3;
+      --line: #2c2c33; --accent: #ff6369; --accent-soft: #3a1c1e; --thumb-l: 26%;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Noto Sans TC", system-ui, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { font: 900 24px/1 "Noto Serif TC", serif; letter-spacing: .04em; }
+  .brand span { color: var(--accent); }
+  nav.top a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+  nav.top a:hover { color: var(--accent); }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: .08em; margin: 44px 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 縮圖：底層是依來源配色的替代圖，圖片載入失敗時移除 img 即露出 */
+  .thumb {
+    position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9;
+    background: hsl(var(--hue) 45% var(--thumb-l));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb .fallback { font: 900 clamp(16px, 2.4vw, 26px)/1.2 "Noto Serif TC", serif; color: hsl(var(--hue) 40% 45%); padding: 0 12px; text-align: center; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  a:hover .thumb img { transform: scale(1.03); }
+
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 56px; }
+</style>
+
+<style>
+  .dateline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 28px 0 20px; }
+  .dateline h1 { font: 900 clamp(26px, 5vw, 36px)/1.2 "Noto Serif TC", serif; margin: 0; }
+  .dateline .meta { color: var(--muted); font-size: 14px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+  .source { color: var(--muted); font-size: 13px; }
+  .why { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin: 12px 0 0; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .hero .thumb { border-radius: 14px; }
+  .hero h2 { font: 900 clamp(24px, 3.2vw, 34px)/1.35 "Noto Serif TC", serif; margin: 8px 0 12px; }
+  .hero a:hover h2 { color: var(--accent); }
+  .hero p.summary { font-size: 17px; margin: 0; }
+
+  details.insight summary { list-style: none; cursor: pointer; }
+  details.insight summary::-webkit-details-marker { display: none; }
+  details.insight summary:hover p.summary { color: var(--accent); }
+  .more { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .more::after { content: " ▾"; }
+  details[open] .more::after { content: " ▴"; }
+  .panel { margin-top: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .panel dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .panel dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .panel dd { margin: 0; }
+  .panel a { color: var(--accent); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .verdict.v0 { background: var(--line); color: var(--muted); }
+  .verdict.v1 { background: #dbeafe; color: #1d4ed8; }
+  .verdict.v2 { background: #dcfce7; color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.v1 { background: #1e3a5f; color: #93c5fd; }
+    .verdict.v2 { background: #14532d; color: #86efac; }
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+  .card h3 { font-size: 18px; line-height: 1.5; margin: 12px 0 4px; }
+  .card a:hover h3 { color: var(--accent); }
+  .card p.summary { font-size: 15px; margin: 8px 0 0; }
+
+  ul.briefs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ul.briefs li { border-bottom: 1px solid var(--line); }
+  ul.briefs li:last-child { border-bottom: 0; }
+  ul.briefs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 18px; }
+  ul.briefs a:hover b { color: var(--accent); }
+  ul.briefs b { font-weight: 500; }
+  ul.briefs span.text { grid-column: 1; color: var(--muted); font-size: 14px; }
+  ul.briefs .source { grid-column: 2; grid-row: 1; white-space: nowrap; }
+
+  nav.pager { display: flex; justify-content: space-between; margin-top: 36px; font-size: 15px; }
+  nav.pager a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    ul.briefs a { grid-template-columns: 1fr; }
+    ul.briefs .source { grid-column: 1; grid-row: auto; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">AI <span>日報</span></a>
+    <nav class="top"><a href="index.html">最新</a><a href="archive.html">歷史日報</a></nav>
+  </header>
+  
+<div class="dateline">
+  <h1>2026-12-30 星期三</h1>
+  <div class="meta">從 90 則新聞中精選 13 則 · 更新於 10:39</div>
+</div>
+
+
+<article class="hero">
+  <a href="https://www.qbitai.com/2026/12/520025.html" target="_blank" rel="noopener">
+<div class="thumb" style="--hue: 288">
+  <span class="fallback">量子位</span>
+  
+</div>
+</a>
+  <div>
+    <span class="badge">頭條</span>
+    <a href="https://www.qbitai.com/2026/12/520025.html" target="_blank" rel="noopener"><h2>Sand.ai 開源影片生成模型 MAGI-2，釋出程式碼與權重</h2></a>
+    
+
+<details class="insight">
+  <summary><p class="summary">Sand.ai 發布影片生成模型 MAGI-2，並公開完整程式碼與模型權重，提供可自行部署的選項。候選資料未列出模型規模、架構或基準測試結果。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>MAGI-2 開放 4,820 億參數的影片生成模型權重與推理程式碼，支援文字、首幀圖片及圖片／影片／音訊參考生成，並可輸出帶聲音影片。模型採單流 Transformer 與 MoE，處理每個 Token 約啟用 270 億參數。</dd>
+      <dt>能做什麼</dt><dd>研究團隊可用來測試影片生成推理加速、量化、蒸餾及不同晶片的部署效能；創作團隊也可評估多模態參考生成工作流程。</dd>
+      <dt>能否試用</dt><dd>GitHub 已釋出推理程式碼，Hugging Face 已提供模型權重；授權條款原文未提及。 <a href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>參考配置生成 540P、25FPS 有聲影片需 8 張 GPU、約 288GB 顯存，單卡推理峰值約 210GB；量化及加速成果仍待開發者驗證。</dd>
+    </dl>
+  </div>
+</details>
+
+
+    <p class="source">量子位 · 视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重</p>
+  </div>
+</article>
+
+
+
+<div class="section-title">重要新聞</div>
+<div class="grid">
+  
+  <article class="card">
+    <a href="https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 244">
+  <span class="fallback">MarkTechPost</span>
+  <img src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-99288-4-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Telegram 將 TinyASR 以 Apache 2.0 授權開源，模型套件僅 30–38 MiB</h3>
+    </a>
+    <div class="source">MarkTechPost</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Telegram 將裝置端語音辨識函式庫 TinyASR 從 GPL-3.0 改為 Apache 2.0，支援 75 種語言，模型套件大小為 30–38 MiB。報導指出其英文辨識表現仍不及 Apple Speech。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>TinyASR 將約 6,000 萬參數的語音辨識模型壓至每種語言 30–38MiB，可在 CPU 離線執行並支援串流辨識；內文稱涵蓋 75 種語言及文字變體。</dd>
+      <dt>能做什麼</dt><dd>適合在手機、筆電或瀏覽器端加入離線語音轉文字，例如不便上傳音檔的隱私敏感應用；也可透過 C API 整合至其他程式。</dd>
+      <dt>能否試用</dt><dd>GitHub 提供程式碼、Hugging Face 提供模型，內文稱已改採 Apache 2.0；但 crates.io 套件仍是 GPL-3.0，商用整合前需留意來源。 <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>語言表現不均，Kurmanji Kurdish 的 FLEURS WER 為 34.8%，英文會議音訊 WER 為 27.7%；與 Apple Speech 的比較及主要基準數據為 Telegram 自行測試，另有公開頁面對速度與記憶體數字不一致。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://technews.tw/2026/12/29/apples-depth-pro-2-could-teach-your-iphone-camera-some-new-tricks/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 136">
+  <span class="fallback">科技新報</span>
+  <img src="https://img.technews.tw/wp-content/uploads/2026/05/13133134/zieben-vh-kEmY4CURQfA-unsplash.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Apple 發布 Depth Pro 2，可從單張一般相機影像估算逐像素深度</h3>
+    </a>
+    <div class="source">科技新報</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Apple 機器學習團隊推出 Depth Pro 2，能從一般相機拍攝的單張影像估算每個像素的實際距離，不需要 LiDAR 或雙鏡頭。授權限非商業研究使用；候選資料未提供模型規模或基準測試數字。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Depth Pro 2 可由單張一般相機影像估算逐像素的實際距離，也針對影片與即時畫面設計，目標是保留物體邊緣並減少前後影格特效閃爍。</dd>
+      <dt>能做什麼</dt><dd>可評估用於照片事後景深調整、影片重新對焦、粗略丈量空間，或在 AR App 中擺放家具。</dd>
+      <dt>能否試用</dt><dd>Apple 已釋出程式碼與模型；權重僅限非商業科學研究及學術開發，無法直接用於付費 App 或商用工具。 <a href="https://github.com/apple-aiml-research/ml-depth-pro-2" target="_blank" rel="noopener">前往 ↗</a></dd>
+      <dt>限制</dt><dd>模型記憶體需求高，S 版在 720p 約需 5GB；小型版本可能漏掉細節或難以判斷天空，影片拍攝中變焦也可能造成距離估算失準。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/smat-01-hero.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Microsoft 測試可自行組隊的程式碼代理，測試通過率提升且成本下降</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Microsoft 研究人員提出 SMAT，讓程式碼代理在察覺能力缺口時自行招募隊友，而非採用固定分工。使用 GPT-6.2 Sol 時，彈性組隊的平均測試通過率為 73%，高於固定團隊的 64%，成本則降至略高於其四成。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>微軟測試讓程式碼代理自行決定招募幾位隊友及分配工作，而非由固定領隊統一指派；內文稱這種方式在大型專案測試中表現較好。</dd>
+      <dt>能做什麼</dt><dd>可作為大型程式任務中多代理協作、工作拆分與互相補位的設計參考，例如重建包含多個子系統的工具。</dd>
+      <dt>能否試用</dt><dd>原文未提及是否釋出程式碼、模型、API 或可試用展示。</dd>
+      <dt>限制</dt><dd>原文未提及量化通過率、成本數據或完整測試設定；文中 FFmpeg 案例也顯示團隊可能漏掉必要功能，協作不保證任務完整。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://arxiv.org/abs/2612.41482" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 317">
+  <span class="fallback">arXiv cs.AI</span>
+  
+</div>
+
+      <h3>ReBound 以讀出感知邊界剪枝，加速 Mamba 長提示詞前處理</h3>
+    </a>
+    <div class="source">arXiv cs.AI</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">ReBound 提出免訓練的讀出感知邊界剪枝方法，針對 Mamba 在 prefill 階段仍須逐層處理所有提示詞 token 的問題，選定部分層保留完整長度計算。候選摘要未提供速度、記憶體或品質變化的量化結果。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>ReBound 是免訓練的 Mamba 前處理剪枝方法：先保留選定層的完整序列，再依讀出影響等訊號移除低影響的邊界表示，降低後續層運算量。</dd>
+      <dt>能做什麼</dt><dd>可供 Mamba 模型工程師研究長提示詞 prefill 加速，尤其適合評估降低前處理 FLOP 對長上下文推論延遲與吞吐量的影響。</dd>
+      <dt>能否試用</dt><dd>目前提供 arXiv 論文；程式碼、模型權重或可直接使用的套件原文未提及。</dd>
+      <dt>限制</dt><dd>結果是在 Mamba-1 2.8B、Mamba-2 2.7B 等特定模型與論文測試中取得；硬體效益依批次大小、序列長度及剪枝預算而變，10% FLOP 減少時平均準確率仍下降 0.62 個百分點。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181760" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/1229-codex_cloud-960.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Codex Cloud 可在 iPhone 開發並預覽 iOS App，建置仍需 Mac 與 Xcode</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">OpenAI 為 Codex Cloud 加入瀏覽器互動預覽，讓付費版 ChatGPT 使用者可開發、測試 iPhone 與 iPad App，並在 iPhone 上查看成果。要建置、簽署及安裝原生 App，仍須使用配備 Xcode 的 Mac。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v1">值得試玩</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Codex Cloud 可讓使用者用 iPhone 等支援裝置向雲端程式開發代理下指令、修改程式並預覽 iOS App，不必在手機上設定 Xcode。</dd>
+      <dt>能做什麼</dt><dd>適合外出時檢查臭蟲、修改程式或執行測試，並在手機瀏覽器查看雲端工作區產生的 App 預覽。</dd>
+      <dt>能否試用</dt><dd>提供給有 Codex Cloud 權限的 ChatGPT Plus、Pro 或 Business 用戶；原文未提供試用連結或額外授權資訊。</dd>
+      <dt>限制</dt><dd>要建置、簽署及安裝原生 App，仍需 Mac 與 Xcode；目前不支援 Android 和 Apple Watch App 預覽。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181788" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/mydata_main.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>MyData 疑有近 46 萬戶資料遭下載，身分驗證 API 弱點未被多輪檢測發現</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">數發部研判，攻擊者利用 AI 工具繞過 MyData 身分驗證，透過介接戶政系統的 API 少量多次取得資料，可能涉及 458,986 戶。相關程式曾經過多次資安檢測、滲透測試及 AI 源碼檢測，事後改用另一款 AI 工具才發現弱點。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>事件顯示身分驗證程式弱點可能被用來繞過驗證，透過既有 API 以少量、多次方式取得資料；多輪檢測未明確發現弱點，事後改用另一款 AI 工具才發現。</dd>
+      <dt>能做什麼</dt><dd>工程團隊可據此檢視 API 身分與權限驗證、請求頻率限制、異常存取監控，以及跨機關資料交換的控管。</dd>
+      <dt>能否試用</dt><dd>這是資安事件與政府後續處置資訊，原文未提及可試用的工具或程式碼。</dd>
+      <dt>限制</dt><dd>數發部研判可能涉及 45 萬 8,986 戶資料，但實際遭存取範圍仍依連線紀錄判斷；事件也說明單一工具檢測未發現弱點，不代表程式沒有弱點。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://www.ithome.com.tw/news/181782" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 134">
+  <span class="fallback">iThome</span>
+  <img src="https://www.ithome.com.tw/sites/default/files/field/image/11-1440x630.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Mistral Vibe 雲端沙箱遭未授權存取，原始碼與憑證可能外洩</h3>
+    </a>
+    <div class="source">iThome</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Mistral AI 表示，Vibe Code 與 Vibe Work 使用的部分雲端沙箱遭未授權存取，使用者原始碼、上傳檔案及工作紀錄可能外洩。公司建議受影響者撤銷並更換可能存放於沙箱中的憑證，並檢查帳號活動。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Mistral AI 揭露 Vibe Code 與 Vibe Work 的部分雲端沙箱遭未授權存取，沙箱可能同時含有原始碼、上傳檔案、工作紀錄及 GitHub 存取權杖。</dd>
+      <dt>能做什麼</dt><dd>使用雲端程式代理或 CI 沙箱的團隊，可檢查沙箱保存資料及憑證範圍，並採用測試憑證與最低必要權限。</dd>
+      <dt>能否試用</dt><dd>這是產品資安事件，原文未提及相關工具或程式碼可供試用；Mistral AI 表示已撤銷未授權存取權限。</dd>
+      <dt>限制</dt><dd>Mistral AI 無法確認沙箱內實際資料及攻擊者複製內容，也未公布受影響人數、入侵手法及發現時間；GitHub 權杖是否遭取得亦未確認。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+  <article class="card">
+    <a href="https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/" target="_blank" rel="noopener">
+      
+<div class="thumb" style="--hue: 158">
+  <span class="fallback">The Decoder</span>
+  <img src="https://the-decoder.com/wp-content/uploads/2026/12/claude_kraken_2.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+</div>
+
+      <h3>Anthropic 移除 Claude Desktop 隱藏裝置資料蒐集模組，承諾刪除已收集資料</h3>
+    </a>
+    <div class="source">The Decoder</div>
+    
+
+<details class="insight">
+  <summary><p class="summary">Anthropic 承認 Claude Desktop 曾以未公開的 Umber Finch 模組收集部分裝置資訊，並表示影響不到 10% 的個人帳戶，將刪除已收集資料。公司表示會加強內部審查；事件凸顯桌面 AI 工具在資料蒐集與揭露上的風險。</p><span class="more">工程師解讀</span></summary>
+  <div class="panel">
+    <span class="verdict v0">值得知道</span>
+    <dl>
+      <dt>新在哪裡</dt><dd>Anthropic 承認 Claude 桌面與行動 App 曾包含未充分揭露的裝置檢查模組，會蒐集裝置識別資訊及硬體、作業系統與網路設定等資料，隨後停用並承諾刪除已收集資料。</dd>
+      <dt>能做什麼</dt><dd>適合做為桌面 AI 工具的隱私與更新審查案例；工程團隊可檢視裝置指紋蒐集是否必要、是否有清楚告知及適當審查。</dd>
+      <dt>能否試用</dt><dd>該檢查已對所有人停用，Anthropic 表示正透過更新移除程式碼並刪除資料；原文未提供可試用的功能。</dd>
+      <dt>限制</dt><dd>測試期間為 2026 年 12 月 15 日至 27 日，影響少於 10% 的 Free、Pro、Max 與 Ultra 帳號；Anthropic 表示未讀取聊天或文件，但報導提及外部分析指出模組可能也蒐集鍵盤與滑鼠活動，與公司列出的資料項目不同。</dd>
+    </dl>
+  </div>
+</details>
+
+
+  </article>
+  
+</div>
+
+
+
+<div class="section-title">快訊</div>
+<ul class="briefs">
+  
+  <li><a href="https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/" target="_blank" rel="noopener">
+    <b>Google DeepMind 為 Gemini Carbon、Neon 加入密碼分析防護</b>
+    <span class="source">MarkTechPost</span>
+    <span class="text">新防護措施旨在阻止模型協助破解常用密碼系統，同時允許後量子遷移、安全審查及教科書研究。</span>
+  </a></li>
+  
+  <li><a href="https://technews.tw/2026/12/29/nvidias-pretraining-researcher-george-grigorev-reveals-a-2t-parameter-nemotron-ai-model-is-currently-in-development-slated-to-launch-in-2027/" target="_blank" rel="noopener">
+    <b>Nvidia 研究員透露正開發約 2 兆參數旗艦模型</b>
+    <span class="source">科技新報</span>
+    <span class="text">報導稱 Nvidia 正開發總參數約 2 兆、活躍參數約 1,000 億的模型，目標在 2027 年稍晚推出。</span>
+  </a></li>
+  
+  <li><a href="https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/" target="_blank" rel="noopener">
+    <b>攻擊者從 Google 測試環境竊取 Gemini 4 兩款模型的程式碼</b>
+    <span class="source">The Decoder</span>
+    <span class="text">Google 表示，攻擊者於 12 月 24、25 日入侵測試環境，竊取 Gemini 4 Hydrogen 與 Carbon 的程式碼，未發現使用者資料遭存取。</span>
+  </a></li>
+  
+  <li><a href="https://venturebeat.com/security/78-of-respondents-with-ai-agents-in-production-say-at-least-one-can-take-a-sensitive-action-without-human-approval" target="_blank" rel="noopener">
+    <b>調查：78% 已部署 AI Agent 的受訪者表示，至少一個 Agent 可未經核准執行敏感操作</b>
+    <span class="source">VentureBeat</span>
+    <span class="text">VentureBeat 調查指出，受訪企業中的 AI Agent 有權自行發送外部訊息或變更權限等敏感操作。</span>
+  </a></li>
+  
+</ul>
+
+
+<nav class="pager">
+  <span><a href="2026-12-29.html">← 2026-12-29</a></span>
+  <span></span>
+</nav>
+
+  <footer>每日台灣時間早上自動彙整 · 摘要由 AI 產生，細節請以原文為準</footer>
+</div>
+</body>
+</html>
